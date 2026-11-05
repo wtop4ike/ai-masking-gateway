@@ -1,1 +1,1 @@
-from generate_response import generate_response
+from .generate_response import generate_response
