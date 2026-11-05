@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %}</title>
+  <link rel="stylesheet" href="/static/admin.css">
+</head>
+<body>
+  <main class="admin">
+    <nav><a href="/admin/keys">Keys</a> · <a href="/admin/secrets">Secrets</a></nav>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
