@@ -1,6 +1,7 @@
 """Migration tests for SQLite and client key lifecycle."""
 
 import asyncio
+import json
 import re
 import sqlite3
 
@@ -8,6 +9,7 @@ import bcrypt
 import pytest
 from fastapi.testclient import TestClient
 
+from src.audit.hmac_chain import HMACChainManager
 from src.database.connection import init_db
 from src.database.key_storage import fingerprint
 from src.database import keys_dao
@@ -73,7 +75,13 @@ def test_failed_migration_rolls_back(tmp_path):
         )
 
 
-def test_http_key_lifecycle(db_path, monkeypatch):
+def test_http_key_lifecycle(db_path, monkeypatch, tmp_path):
+    """Test the key lifecycle and separate event logs."""
+    log_dir = tmp_path / "logs"
+    master_key = tmp_path / "master.key"
+    master_key.write_bytes(b"k" * 32)
+    monkeypatch.setenv("MASTER_KEY_PATH", str(master_key))
+    monkeypatch.setenv("LOG_DIR", str(log_dir))
     monkeypatch.setenv("ADMIN_LOGIN", "admin")
     password_hash = bcrypt.hashpw(b"test-pass", bcrypt.gensalt(rounds=4))
     monkeypatch.setenv("ADMIN_PASSWORD_HASH", password_hash.decode())
@@ -106,6 +114,38 @@ def test_http_key_lifecycle(db_path, monkeypatch):
             assert response.status_code == 401
         assert client.post(route, data={"action": "revoke"}).status_code == 200
         assert client.get("/v1/models", headers=headers).status_code == 401
+
+    audit_path = log_dir / "audit" / "audit.log"
+    audit_text = audit_path.read_text(encoding="utf-8")
+    audit = [json.loads(line) for line in audit_text.splitlines()]
+    assert [entry["action"] for entry in audit] == [
+        "key_issued", "key_updated", "token_accepted", "key_revoked"
+    ]
+    assert audit[0]["resource"] == key_id
+    assert HMACChainManager(b"k" * 32, audit_path).last_hmac == audit[-1]["hmac"]
+
+    security_text = (log_dir / "security" / "security.log").read_text(
+        encoding="utf-8"
+    )
+    incidents = [json.loads(line) for line in security_text.splitlines()]
+    assert [event["threat_type"] for event in incidents] == [
+        "invalid_api_key"
+    ] * 3
+
+    system_text = (log_dir / "system" / "system.log").read_text(encoding="utf-8")
+    assert "gateway_started" in system_text
+    assert "gateway_stopped" in system_text
+    for log in (audit_text, security_text, system_text):
+        assert token not in log
+        assert "test-pass" not in log
+
+    audit[0]["action"] = "modified"
+    audit_path.write_text(
+        "\n".join(map(json.dumps, audit)) + "\n", encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="Line 1"):
+        with TestClient(app):
+            pytest.fail("Gateway started with a corrupt log")
 
 
 def test_duplicate_key_preserves_settings(db_path):

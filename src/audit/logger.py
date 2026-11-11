@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import uuid
+from threading import Lock
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -17,9 +18,10 @@ class AuditLogger:
     def __init__(self, master_key_path, log_dir):
         """Create logs and load the signing key.
 
-        @param master_key_path: Key file path.
-        @param log_dir: Log directory.
+        :param master_key_path: Key file path.
+        :param log_dir: Log directory.
         """
+        self._audit_lock = Lock()
         self.master_key_path = Path(master_key_path)
         self.log_dir = Path(log_dir)
         audit_dir = self.log_dir / "audit"
@@ -32,6 +34,8 @@ class AuditLogger:
         self._security_path = security_dir / "security.log"
         self._system_path = system_dir / "system.log"
         master_key_bytes = self.master_key_path.read_bytes()
+        if len(master_key_bytes) != 32:
+            raise ValueError("The audit key must contain 32 bytes")
         self.chain_manager = HMACChainManager(
             master_key=master_key_bytes,
             log_file=self._audit_path,
@@ -57,10 +61,10 @@ class AuditLogger:
     ) -> logging.Logger:
         """Create a file logger with the specified format.
 
-        @param name: Logger name.
-        @param path: Log file path.
-        @param formatter: Entry format.
-        @return: Configured logger.
+        :param name: Logger name.
+        :param path: Log file path.
+        :param formatter: Entry format.
+        :returns: Configured logger.
         """
         logger = logging.getLogger(name)
         logger.setLevel(logging.INFO)
@@ -79,11 +83,11 @@ class AuditLogger:
     def log_audit_event(self, actor, action, resource, **extra) -> str:
         """Record an audit event with an HMAC signature.
 
-        @param actor: Actor.
-        @param action: Action performed.
-        @param resource: Affected resource.
-        @param extra: Additional event fields.
-        @return: Event ID.
+        :param actor: Actor.
+        :param action: Action performed.
+        :param resource: Affected resource.
+        :param extra: Additional event fields.
+        :returns: Event ID.
         """
         event_id = str(uuid.uuid4())
         timestamp = datetime.now(timezone.utc).isoformat()
@@ -96,11 +100,12 @@ class AuditLogger:
             "resource": resource,
             **extra,
         }
-        signed = self.chain_manager.sign(data)
-
-        self.audit_logger.info(
-            json.dumps(signed, sort_keys=True, ensure_ascii=False)
-        )
+        # Signing and writing must preserve order across threads.
+        with self._audit_lock:
+            signed = self.chain_manager.sign(data)
+            self.audit_logger.info(
+                json.dumps(signed, sort_keys=True, ensure_ascii=False)
+            )
         return event_id
 
     def log_security_event(
@@ -108,10 +113,10 @@ class AuditLogger:
     ) -> None:
         """Record a security event as JSON.
 
-        @param level: Event severity.
-        @param threat_type: Threat type.
-        @param source_ip: Source IP address.
-        @param details: Event description.
+        :param level: Event severity.
+        :param threat_type: Threat type.
+        :param source_ip: Source IP address.
+        :param details: Event description.
         """
         record = {
             "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -133,6 +138,15 @@ class AuditLogger:
     def get_audit_log_path(self) -> Path:
         """Return the audit log path.
 
-        @return: Path to the audit.log.
+        :returns: Path to the audit.log.
         """
         return self._audit_path
+
+    def close(self) -> None:
+        """Release file handlers after shutdown."""
+        for logger in (
+            self.audit_logger, self.security_logger, self.system_logger
+        ):
+            for handler in list(logger.handlers):
+                logger.removeHandler(handler)
+                handler.close()
