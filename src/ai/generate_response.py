@@ -35,7 +35,7 @@ async def generate_response(
     endpoint = api_endpoint.strip("/")
 
     if endpoint.endswith("chat/completions"):
-        endpoint = endpoint[:-len("chat/completions")].rstrip("/")
+        endpoint = endpoint[: -len("chat/completions")].rstrip("/")
         if endpoint:
             base_url = f"{base_url}/{endpoint}"
 
@@ -46,8 +46,7 @@ async def generate_response(
 
     try:
         async with AsyncOpenAI(
-            base_url=base_url,
-            api_key=api_key, timeout=120.0
+            base_url=base_url, api_key=api_key, timeout=120.0
         ) as client:
             if not stream:
                 response = await client.chat.completions.create(
@@ -77,9 +76,7 @@ async def generate_response(
                             metadata["finish_reason"] = chunk.choices[0].finish_reason
                         content = chunk.choices[0].delta.content
                         if content:
-                            text, pending = split_pending(
-                                pending + content, originals
-                            )
+                            text, pending = split_pending(pending + content, originals)
                             if text:
                                 emitted = True
                                 yield restore_secrets(text, originals)

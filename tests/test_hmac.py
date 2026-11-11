@@ -22,9 +22,7 @@ def test_restart(tmp_path):
     m1 = HMACChainManager(KEY, f)
     s1 = m1.sign({"act": "1"})
     f.write_text(json.dumps(s1))
-    assert (
-        HMACChainManager(KEY, f).sign({"act": "2"})["prev_hmac"] == s1["hmac"]
-    )
+    assert HMACChainManager(KEY, f).sign({"act": "2"})["prev_hmac"] == s1["hmac"]
 
 
 def test_determinism(tmp_path):
@@ -36,9 +34,7 @@ def test_determinism(tmp_path):
 def test_field_order(tmp_path):
     m1 = HMACChainManager(KEY, tmp_path / "a.log")
     m2 = HMACChainManager(KEY, tmp_path / "b.log")
-    assert (
-        m1.sign({"a": 1, "b": 2})["hmac"] == m2.sign({"b": 2, "a": 1})["hmac"]
-    )
+    assert m1.sign({"a": 1, "b": 2})["hmac"] == m2.sign({"b": 2, "a": 1})["hmac"]
 
 
 def test_verify_existing_chain(tmp_path):

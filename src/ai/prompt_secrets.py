@@ -100,9 +100,7 @@ async def redact_messages(
                 if len(key) != 32:
                     raise ValueError("MASTER_KEY_PATH must contain 32 bytes")
             digest = hmac.digest(key, secret.encode(), "sha256").hex()
-            alias = await register_secret(
-                digest, f"[SECRET_{uuid4().hex}]", user
-            )
+            alias = await register_secret(digest, f"[SECRET_{uuid4().hex}]", user)
             originals[alias] = secret
             parts.extend((text[end:start], alias))
             end = stop

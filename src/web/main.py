@@ -22,6 +22,7 @@ from ..database.connection import init_db
 from .admin import admin_router
 from .admin_session import Session
 
+
 async def lifespan(app: FastAPI):
     """Open the database and logs for the application lifetime.
 
@@ -74,12 +75,18 @@ async def api_error(request: Request, exc: HTTPException):
         504: "upstream_timeout",
     }.get(exc.status_code, "invalid_request")
     return JSONResponse(
-        {"error": {
-            "message": exc.detail,
-            "type": "server_error" if exc.status_code >= 500 else "invalid_request_error",
-            "param": None,
-            "code": code,
-        }},
+        {
+            "error": {
+                "message": exc.detail,
+                "type": (
+                    "server_error"
+                    if exc.status_code >= 500
+                    else "invalid_request_error"
+                ),
+                "param": None,
+                "code": code,
+            }
+        },
         status_code=exc.status_code,
         headers=exc.headers,
     )
@@ -146,9 +153,7 @@ async def active_key(
         request.client.host if request.client else None,
         "Client key validation failed",
     )
-    raise HTTPException(
-        401, "Invalid API key", headers={"WWW-Authenticate": "Bearer"}
-    )
+    raise HTTPException(401, "Invalid API key", headers={"WWW-Authenticate": "Bearer"})
 
 
 @app.get("/health")
@@ -225,10 +230,15 @@ async def chat_completions(request: Request, auth=Depends(active_key)):
         exclude_none=True,
     )
     response = generate_response(
-        url, "chat/completions", upstream_key, chat.model,
+        url,
+        "chat/completions",
+        upstream_key,
+        chat.model,
         [message.model_dump() for message in chat.messages],
         user=sha256(token.encode()).hexdigest(),
-        stream=chat.stream, options=options, metadata=metadata,
+        stream=chat.stream,
+        options=options,
+        metadata=metadata,
     )
 
     async def record_usage():
@@ -248,12 +258,15 @@ async def chat_completions(request: Request, auth=Depends(active_key)):
         await response.aclose()
         usage = await record_usage()
         result = {
-            **base, "object": "chat.completion",
-            "choices": [{
-                "index": 0,
-                "message": {"role": "assistant", "content": first or ""},
-                "finish_reason": metadata.get("finish_reason"),
-            }],
+            **base,
+            "object": "chat.completion",
+            "choices": [
+                {
+                    "index": 0,
+                    "message": {"role": "assistant", "content": first or ""},
+                    "finish_reason": metadata.get("finish_reason"),
+                }
+            ],
         }
         if usage is not None:
             result["usage"] = usage
@@ -262,12 +275,18 @@ async def chat_completions(request: Request, auth=Depends(active_key)):
     chunk_base = {**base, "object": "chat.completion.chunk"}
 
     def event(delta: dict, finish_reason: str | None = None):
-        return sse({
-            **chunk_base,
-            "choices": [{
-                "index": 0, "delta": delta, "finish_reason": finish_reason,
-            }],
-        })
+        return sse(
+            {
+                **chunk_base,
+                "choices": [
+                    {
+                        "index": 0,
+                        "delta": delta,
+                        "finish_reason": finish_reason,
+                    }
+                ],
+            }
+        )
 
     async def events():
         try:
