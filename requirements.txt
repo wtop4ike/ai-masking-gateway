@@ -1,3 +1,21 @@
-openai>=1.68.0
-httpx[socks]>=0.28.1
+# Application
 aiosqlite>=0.20.0
+bcrypt
+fastapi
+httpx[socks]>=0.28.1
+Jinja2
+openai>=1.68.0
+pydantic>=2
+PyJWT
+python-multipart
+regex
+uvicorn
+
+# Tests and checks in GitHub Actions
+pytest
+pytest-cov
+black
+flake8
+
+# Building documentation
+pydoctor
