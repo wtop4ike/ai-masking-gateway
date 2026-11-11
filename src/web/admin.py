@@ -74,7 +74,9 @@ def admin_router(session, generate_api_key):
     async def issue_key(request: Request):
         key = await generate_api_key()
         await keys_dao.create_key(key)
-        return await render_keys(request, issued_key=key)
+        response = await render_keys(request, issued_key=key)
+        response.headers["Cache-Control"] = "no-store"
+        return response
 
     @router.post("/keys/{key_id}")
     async def edit_key(
@@ -85,17 +87,16 @@ def admin_router(session, generate_api_key):
         secret_ids: list[str] | None = Form(None),
     ):
         keys = await keys_dao.get_all_keys()
-        key = next((key for key in keys if record_id(key) == key_id), None)
-        if key is None:
+        if key_id not in keys:
             raise HTTPException(404)
         if action == "revoke":
-            await keys_dao.revoke_key(key)
+            await keys_dao.revoke_key_by_id(key_id)
         elif action == "save":
             secrets = await secrets_dao.get_all_secrets()
             selected = set(secret_ids or [])
             model_names = [name.strip() for name in models.split(",")]
-            await keys_dao.update_key(
-                key, limit, [name for name in model_names if name],
+            await keys_dao.update_key_by_id(
+                key_id, limit, [name for name in model_names if name],
                 [secret for secret in secrets if record_id(secret) in selected],
             )
         else:

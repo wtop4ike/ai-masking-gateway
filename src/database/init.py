@@ -1,4 +1,5 @@
 """Database package."""
+
 from .connection import init_db
 from .keys_dao import (
     create_key,

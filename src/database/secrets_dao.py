@@ -9,15 +9,19 @@ from src.config import get_required_env
 
 
 def _db_path() -> str:
-    """Return the path to SQLite from the environment."""
+    """Read the path to SQLite.
+
+    :returns: Value of DB_PATH.
+    """
     return get_required_env("DB_PATH")
 
 
 async def use_secret(secret: str, user: str) -> None:
     """Update statistics for an existing secret.
 
-    @param secret: Secret table row ID.
-    @param user: Client ID.
+    :param secret: Secret table row ID.
+    :param user: Client ID.
+    :returns: None.
     """
     now = datetime.now(timezone.utc).isoformat()
 
@@ -35,15 +39,13 @@ async def use_secret(secret: str, user: str) -> None:
         await db.commit()
 
 
-async def register_secret(
-    digest: str, disguise: str, user: str | None
-) -> str:
+async def register_secret(digest: str, disguise: str, user: str | None) -> str:
     """Record secret usage and return its alias.
 
-    @param digest: HMAC hash of the original value.
-    @param disguise: Alias for a new entry.
-    @param user: Client ID if known.
-    @return: New or previously saved alias.
+    :param digest: HMAC hash of the original value.
+    :param disguise: Alias for a new entry.
+    :param user: Client ID if known.
+    :returns: New or previously saved alias.
     """
     now = datetime.now(timezone.utc).isoformat()
     async with aiosqlite.connect(_db_path()) as db:
@@ -69,7 +71,7 @@ async def register_secret(
 async def get_all_secrets() -> dict[str, dict[str, Any]]:
     """Read secret records for the dashboard.
 
-    @return: Database rows indexed by secret ID.
+    :returns: Database rows indexed by secret ID.
     """
     async with aiosqlite.connect(_db_path()) as db:
         db.row_factory = aiosqlite.Row
@@ -79,10 +81,11 @@ async def get_all_secrets() -> dict[str, dict[str, Any]]:
 
     return {row["secret"]: dict(row) for row in rows}
 
+
 async def get_secret_rules() -> str | None:
     """Read saved secret detection rules.
 
-    @return: Rule text or C{None}, if no rules have been saved.
+    :returns: Rule text or ``None``, if no rules have been saved.
     """
     async with aiosqlite.connect(_db_path()) as db:
         async with db.execute(
@@ -95,7 +98,8 @@ async def get_secret_rules() -> str | None:
 async def save_secret_rules(patterns: str) -> None:
     """Save all rules in one operation.
 
-    @param patterns: Text containing one regular expression per line.
+    :param patterns: Text containing one regular expression per line.
+    :returns: None.
     """
     async with aiosqlite.connect(_db_path()) as db:
         await db.execute(

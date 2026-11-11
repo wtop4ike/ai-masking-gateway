@@ -5,8 +5,8 @@
 <form method="post"><button>Issue key</button></form>
 {% if issued_key %}<p>Copy the key <code>{{ issued_key }}</code></p>{% endif %}
 {% for key, row in keys.items() %}
-<form method="post" action="/admin/keys/{{ record_id(key) }}" class="key">
-  <strong>…{{ key[-6:] }}</strong>
+<form method="post" action="/admin/keys/{{ key }}" class="key">
+  <strong>ID {{ key[:12] }}</strong>
   <span>{{ "Revoked" if row.revoke else "Active" }} · Usage {{ row.tokens_used }}</span>
   <label>Token limit (−1 — unlimited)
     <input type="number" name="limit" min="-1" value="{{ row.tokens_limits }}" required>
