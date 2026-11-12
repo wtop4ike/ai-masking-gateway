@@ -42,15 +42,10 @@ class HMACChainManager:
                         raise ValueError("expected an object JSON")
 
                     if record.get("prev_hmac") != previous:
-                        raise ValueError(
-                            "invalid reference to previous entry"
-                        )
+                        raise ValueError("invalid reference to previous entry")
 
                     signature = record.pop("hmac", None)
-                    if (
-                        not isinstance(signature, str)
-                        or not signature.isascii()
-                    ):
+                    if not isinstance(signature, str) or not signature.isascii():
                         raise ValueError("invalid signature")
 
                     expected = self._digest(record)
@@ -81,9 +76,7 @@ class HMACChainManager:
         :returns: The same dictionary populated with prev_hmac and hmac.
         """
         event_data["prev_hmac"] = self.last_hmac
-        payload = {
-            key: value for key, value in event_data.items() if key != "hmac"
-        }
+        payload = {key: value for key, value in event_data.items() if key != "hmac"}
         signature = self._digest(payload)
         event_data["hmac"] = signature
         self.last_hmac = signature
