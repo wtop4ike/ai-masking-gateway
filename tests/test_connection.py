@@ -1,4 +1,5 @@
 """Tests for src/database/connection.py. Run: pytest -q"""
+
 import asyncio
 
 import aiosqlite
@@ -13,6 +14,7 @@ def _tables(path):
                 "SELECT name FROM sqlite_master WHERE type='table'"
             ) as cur:
                 return {r[0] for r in await cur.fetchall()}
+
     return asyncio.run(_run())
 
 

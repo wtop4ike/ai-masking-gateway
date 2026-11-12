@@ -1,4 +1,5 @@
 """Tests for src/database/__init__.py (public API package). Run: pytest -q"""
+
 import src.database as db
 
 
@@ -28,9 +29,15 @@ def test_package_exports_connection_api():
 def test_all_contains_everything():
     expected = {
         "init_db",
-        "create_key", "get_models_allow", "set_models_allow",
-        "get_secret_used", "set_secret_used", "set_tokens_limit",
-        "revoke_key", "get_all_keys",
-        "use_secret", "get_all_secrets",
+        "create_key",
+        "get_models_allow",
+        "set_models_allow",
+        "get_secret_used",
+        "set_secret_used",
+        "set_tokens_limit",
+        "revoke_key",
+        "get_all_keys",
+        "use_secret",
+        "get_all_secrets",
     }
     assert expected == set(db.__all__)
