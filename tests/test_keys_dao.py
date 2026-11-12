@@ -60,9 +60,7 @@ def test_set_tokens_limit(db_path):
         await keys.set_tokens_limit("k1", 42)
         return await keys.get_all_keys()
 
-    assert (
-        asyncio.run(_run())[sha256(b"k1").hexdigest()]["tokens_limits"] == 42
-    )
+    assert asyncio.run(_run())[sha256(b"k1").hexdigest()]["tokens_limits"] == 42
 
 
 def test_revoke_key(db_path):

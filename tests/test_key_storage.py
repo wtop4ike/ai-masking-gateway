@@ -96,9 +96,7 @@ def test_http_key_lifecycle(db_path, monkeypatch, tmp_path):
         assert token not in listing
         assert f"/admin/keys/{key_id}" in listing
         with sqlite3.connect(db_path) as db:
-            assert db.execute("SELECT key_id FROM keys").fetchall() == [
-                (key_id,)
-            ]
+            assert db.execute("SELECT key_id FROM keys").fetchall() == [(key_id,)]
 
         route = f"/admin/keys/{key_id}"
         saved = client.post(route, data={"action": "save", "models": "demo"})
@@ -119,18 +117,17 @@ def test_http_key_lifecycle(db_path, monkeypatch, tmp_path):
     audit_text = audit_path.read_text(encoding="utf-8")
     audit = [json.loads(line) for line in audit_text.splitlines()]
     assert [entry["action"] for entry in audit] == [
-        "key_issued", "key_updated", "token_accepted", "key_revoked"
+        "key_issued",
+        "key_updated",
+        "token_accepted",
+        "key_revoked",
     ]
     assert audit[0]["resource"] == key_id
     assert HMACChainManager(b"k" * 32, audit_path).last_hmac == audit[-1]["hmac"]
 
-    security_text = (log_dir / "security" / "security.log").read_text(
-        encoding="utf-8"
-    )
+    security_text = (log_dir / "security" / "security.log").read_text(encoding="utf-8")
     incidents = [json.loads(line) for line in security_text.splitlines()]
-    assert [event["threat_type"] for event in incidents] == [
-        "invalid_api_key"
-    ] * 3
+    assert [event["threat_type"] for event in incidents] == ["invalid_api_key"] * 3
 
     system_text = (log_dir / "system" / "system.log").read_text(encoding="utf-8")
     assert "gateway_started" in system_text
@@ -140,9 +137,7 @@ def test_http_key_lifecycle(db_path, monkeypatch, tmp_path):
         assert "test-pass" not in log
 
     audit[0]["action"] = "modified"
-    audit_path.write_text(
-        "\n".join(map(json.dumps, audit)) + "\n", encoding="utf-8"
-    )
+    audit_path.write_text("\n".join(map(json.dumps, audit)) + "\n", encoding="utf-8")
     with pytest.raises(ValueError, match="Line 1"):
         with TestClient(app):
             pytest.fail("Gateway started with a corrupt log")

@@ -1,4 +1,5 @@
 """Tests for src/database/secrets.py. Run: pytest -q"""
+
 import asyncio
 
 import aiosqlite
@@ -14,6 +15,7 @@ def _insert(path, secret, disguise="x"):
                 (secret, disguise),
             )
             await db.commit()
+
     asyncio.run(_run())
 
 
@@ -23,6 +25,7 @@ def test_use_secret_sets_fields(db_path):
     async def _run():
         await secrets.use_secret("s1", "user-1")
         return await secrets.get_all_secrets()
+
     s = asyncio.run(_run())["s1"]
     assert s["count_use"] == 1
     assert s["last_used_by"] == "user-1"
@@ -36,6 +39,7 @@ def test_use_secret_twice(db_path):
         await secrets.use_secret("s1", "u1")
         await secrets.use_secret("s1", "u2")
         return await secrets.get_all_secrets()
+
     s = asyncio.run(_run())["s1"]
     assert s["count_use"] == 2
     assert s["last_used_by"] == "u2"
