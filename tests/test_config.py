@@ -1,4 +1,5 @@
 """Tests for src/config.py. Run: pytest -q"""
+
 import pytest
 
 from src import config as cfg
