@@ -23,6 +23,7 @@ def admin_router(session, generate_api_key):
     @public.get("/")
     async def login_page():
         return FileResponse(Path(__file__).parent / "templates" / "login.html")
+
     @public.post("/")
     def login(request: Request, login: str = Form(), password: str = Form()):
         admin_login = get_required_env("ADMIN_LOGIN", default="")
@@ -61,9 +62,14 @@ def admin_router(session, generate_api_key):
         keys = await keys_dao.get_all_keys()
         secrets = await secrets_dao.get_all_secrets()
         return templates.TemplateResponse(
-            request, "keys.html",
-            {"keys": keys, "secrets": secrets, "record_id": record_id,
-             "issued_key": issued_key},
+            request,
+            "keys.html",
+            {
+                "keys": keys,
+                "secrets": secrets,
+                "record_id": record_id,
+                "issued_key": issued_key,
+            },
         )
 
     @router.get("/keys")
@@ -116,7 +122,9 @@ def admin_router(session, generate_api_key):
             selected = set(secret_ids or [])
             model_names = [name.strip() for name in models.split(",")]
             await keys_dao.update_key_by_id(
-                key_id, limit, [name for name in model_names if name],
+                key_id,
+                limit,
+                [name for name in model_names if name],
                 [secret for secret in secrets if record_id(secret) in selected],
             )
         else:
@@ -140,7 +148,8 @@ def admin_router(session, generate_api_key):
     async def list_secrets(request: Request):
         secrets = await secrets_dao.get_all_secrets()
         return templates.TemplateResponse(
-            request, "secrets.html",
+            request,
+            "secrets.html",
             {"secrets": secrets.values(), "rules": await load_secret_rules()},
         )
 
