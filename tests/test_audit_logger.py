@@ -18,9 +18,9 @@ def logger(tmp_path):
 
 def _read_jsonl(path: Path) -> list[dict]:
     return [
-        json.loads(l)
-        for l in path.read_text(encoding="utf-8").splitlines()
-        if l.strip()
+        json.loads(line)
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
     ]
 
 
@@ -52,7 +52,11 @@ def test_security_log_format(logger):
     )
 
     sec_path = logger.log_dir / "security" / "security.log"
-    lines = [l for l in sec_path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    lines = [
+        line
+        for line in sec_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
     assert len(lines) == 1
     rec = json.loads(lines[0])
     assert rec["level"] == "CRITICAL"
