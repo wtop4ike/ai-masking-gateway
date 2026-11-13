@@ -5,6 +5,7 @@ from __future__ import annotations
 import aiosqlite
 
 from src.config import get_config
+from .gateways import init_gateways
 from .key_storage import prepare_keys
 
 
@@ -41,4 +42,5 @@ async def init_db(db_path: str | None = None) -> None:
             )
         """
         )
+        await init_gateways(db)
         await db.commit()
