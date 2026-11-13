@@ -1,0 +1,26 @@
+{% extends "admin.html" %}
+{% block title %}Gateways{% endblock %}
+{% block content %}
+<h1>Gateways</h1>
+<p>Enter one model binding per line: public-name=provider-model.</p>
+{% for name, gateway in gateways.items() %}
+<form method="post" class="key">
+  <input type="hidden" name="name" value="{{ name }}">
+  <strong>{{ name }}</strong>
+  <label>Base URL <input type="url" name="url" value="{{ gateway.url }}" required></label>
+  <label>New key <input type="password" name="api_key" autocomplete="new-password"></label>
+  <label>Active <input type="checkbox" name="enabled" value="true" {% if gateway.enabled %}checked{% endif %}></label>
+  <label>Models <textarea name="bindings">{% for alias, model in gateway.models.items() %}{{ alias }}={{ model }}&#10;{% endfor %}</textarea></label>
+  <button>Save</button>
+</form>
+{% endfor %}
+<h2>New connection</h2>
+<form method="post" class="key">
+  <label>Name <input name="name" required></label>
+  <label>Base URL <input type="url" name="url" placeholder="https://provider.example/v1" required></label>
+  <label>API key <input type="password" name="api_key" autocomplete="new-password" required></label>
+  <label>Active <input type="checkbox" name="enabled" value="true" checked></label>
+  <label>Models <textarea name="bindings"></textarea></label>
+  <button>Add gateway</button>
+</form>
+{% endblock %}
