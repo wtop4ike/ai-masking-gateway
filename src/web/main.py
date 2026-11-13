@@ -7,6 +7,7 @@ from time import time
 from typing import Literal
 from uuid import uuid4
 
+from cryptography.exceptions import InvalidTag
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.exception_handlers import http_exception_handler
 from fastapi.responses import JSONResponse, StreamingResponse
@@ -17,7 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from ..ai import generate_response
 from ..audit.logger import AuditLogger
 from ..config import get_required_env
-from ..database import keys_dao
+from ..database import gateways, keys_dao
 from ..database.connection import init_db
 from .admin import admin_router
 from .admin_session import Session
@@ -217,10 +218,13 @@ async def chat_completions(request: Request, auth=Depends(active_key)):
     if limit >= 0 and key["tokens_used"] >= limit:
         raise HTTPException(429, "Token quota exceeded")
 
-    url = get_required_env("UPSTREAM_BASE_URL", default="")
-    upstream_key = get_required_env("UPSTREAM_API_KEY", default="")
-    if not url or not upstream_key:
-        raise HTTPException(503, "Upstream is not configured")
+    try:
+        upstream = await gateways.resolve_model(chat.model)
+    except (InvalidTag, OSError, ValueError):
+        raise HTTPException(503, "Upstream credential unavailable") from None
+    if upstream is None:
+        raise HTTPException(503, "Model has no active gateway")
+    url, upstream_key, upstream_model = upstream
 
     completion_id = f"chatcmpl-{uuid4().hex}"
     base = {"id": completion_id, "created": int(time()), "model": chat.model}
@@ -233,7 +237,7 @@ async def chat_completions(request: Request, auth=Depends(active_key)):
         url,
         "chat/completions",
         upstream_key,
-        chat.model,
+        upstream_model,
         [message.model_dump() for message in chat.messages],
         user=sha256(token.encode()).hexdigest(),
         stream=chat.stream,

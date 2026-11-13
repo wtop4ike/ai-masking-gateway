@@ -1,6 +1,7 @@
 # Application
 aiosqlite>=0.20.0
 bcrypt
+cryptography
 fastapi
 httpx[socks]>=0.28.1
 Jinja2
