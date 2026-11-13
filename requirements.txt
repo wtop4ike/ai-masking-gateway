@@ -1,6 +1,7 @@
 # Application
 aiosqlite>=0.20.0
 bcrypt
+cryptography
 fastapi
 httpx[socks]>=0.28.1
 Jinja2
@@ -14,7 +15,7 @@ uvicorn
 # Tests and checks in GitHub Actions
 pytest
 pytest-cov
-black
+black==24.10.0
 flake8
 
 # Building documentation
