@@ -255,7 +255,16 @@ async def chat_completions(request: Request, auth=Depends(active_key)):
         first = await anext(response, None)
     except TimeoutError:
         raise HTTPException(504, "Upstream timed out") from None
-    except Exception:
+    except Exception as exc:
+        print(
+            "Upstream failure:",
+            type(exc).__name__,
+            "status:",
+            getattr(exc, "status_code", None),
+            "cause:",
+            type(exc.__cause__).__name__ if exc.__cause__ else None,
+            flush=True,
+        )
         raise HTTPException(502, "Upstream request failed") from None
 
     if not chat.stream:
