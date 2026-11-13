@@ -1,6 +1,6 @@
 """Asynchronous requests to an OpenAI-compatible API."""
 
-from openai import APITimeoutError, AsyncOpenAI
+from openai import APITimeoutError, AsyncOpenAI, DefaultAsyncHttpxClient
 
 from .prompt_secrets import redact_messages, restore_secrets, split_pending
 
@@ -46,7 +46,10 @@ async def generate_response(
 
     try:
         async with AsyncOpenAI(
-            base_url=base_url, api_key=api_key, timeout=120.0
+            base_url=base_url,
+            api_key=api_key,
+            timeout=120.0,
+            http_client=DefaultAsyncHttpxClient(trust_env=False),
         ) as client:
             if not stream:
                 response = await client.chat.completions.create(
