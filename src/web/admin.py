@@ -1,5 +1,7 @@
 from hashlib import sha256
 from pathlib import Path
+from sqlite3 import IntegrityError
+from urllib.parse import urlsplit
 
 import bcrypt
 from fastapi import APIRouter, Depends, Form, HTTPException, Request
@@ -8,7 +10,7 @@ from fastapi.templating import Jinja2Templates
 
 from ..ai.prompt_secrets import compile_secret_rules, load_secret_rules
 from ..config import get_required_env
-from ..database import keys_dao, secrets_dao
+from ..database import gateways, keys_dao, secrets_dao
 
 templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
 
@@ -152,6 +154,66 @@ def admin_router(session, generate_api_key):
             "secrets.html",
             {"secrets": secrets.values(), "rules": await load_secret_rules()},
         )
+
+    @router.get("/gateways")
+    async def gateway_list(request: Request):
+        """Show connection settings without keys.
+
+        :param request: Administrator request.
+        :returns: Connections and model bindings page.
+        """
+        return templates.TemplateResponse(
+            request, "gateways.html", {"gateways": await gateways.list_gateways()}
+        )
+
+    @router.post("/gateways")
+    async def gateway_save(
+        request: Request,
+        name: str = Form(max_length=100),
+        url: str = Form(max_length=2048),
+        api_key: str = Form("", max_length=4096),
+        enabled: bool = Form(False),
+        bindings: str = Form("", max_length=10000),
+    ):
+        """Save a connection and public model bindings.
+
+        :param request: Administrator request.
+        :param name: Stable connection name.
+        :param url: Base API URL.
+        :param api_key: New provider key.
+        :param enabled: Whether the connection is enabled.
+        :param bindings: Lines in the form public_name=model_provider.
+        :returns: Redirect to the connection list.
+        :raises HTTPException: Invalid settings or duplicate model name.
+        """
+        try:
+            name, url = name.strip(), url.strip().rstrip("/")
+            address = urlsplit(url)
+            if (
+                not name
+                or address.scheme not in ("http", "https")
+                or not address.hostname
+                or address.username is not None
+                or address.query
+                or address.fragment
+                or address.path.endswith("/chat/completions")
+            ):
+                raise ValueError("Enter a name and base HTTP(S) URL API")
+            models = {}
+            for line in bindings.splitlines():
+                if not line.strip():
+                    continue
+                alias, _, model = (part.strip() for part in line.partition("="))
+                if not alias or not model or alias in models:
+                    raise ValueError("Each model requires a unique pair of name=model")
+                models[alias] = model
+            await gateways.save_gateway(name, url, api_key, enabled, models)
+        except IntegrityError:
+            raise HTTPException(409, "Model name already in use") from None
+        except ValueError as exc:
+            raise HTTPException(400, str(exc)) from None
+        request.app.state.audit_logger.log_audit_event("admin", "gateway_saved", name)
+        return RedirectResponse("/admin/gateways", status_code=303)
 
     public.include_router(router)
     return public
