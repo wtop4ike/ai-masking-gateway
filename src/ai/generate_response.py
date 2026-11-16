@@ -49,7 +49,10 @@ async def generate_response(
             base_url=base_url,
             api_key=api_key,
             timeout=120.0,
-            http_client=DefaultAsyncHttpxClient(trust_env=False),
+            http_client=DefaultAsyncHttpxClient(
+                proxy=os.environ.get("UPSTREAM_PROXY_URL") or None,
+                trust_env=False,
+            ),
         ) as client:
             if not stream:
                 response = await client.chat.completions.create(
