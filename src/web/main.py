@@ -1,3 +1,5 @@
+"""Gateway HTTP API and FastAPI application lifecycle."""
+
 import json
 import secrets
 from contextlib import aclosing, asynccontextmanager
@@ -54,6 +56,10 @@ ADMIN_SESSION = Session()
 
 
 async def generate_api_key() -> str:
+    """Generate a random client token.
+
+    :returns: Token prefixed with 4ke-.
+    """
     return f"4ke-{secrets.token_urlsafe(32)}"
 
 
@@ -65,6 +71,12 @@ bearer = HTTPBearer(auto_error=False)
 
 @app.exception_handler(HTTPException)
 async def api_error(request: Request, exc: HTTPException):
+    """Convert an HTTP API error into a compatible JSON response.
+
+    :param request: Incoming HTTP request.
+    :param exc: HTTP error with status and details.
+    :returns: HTTP error response.
+    """
     if not request.url.path.startswith("/v1/"):
         return await http_exception_handler(request, exc)
     code = {
@@ -94,7 +106,11 @@ async def api_error(request: Request, exc: HTTPException):
 
 
 class Message(BaseModel):
-    """Single text chat message."""
+    """Single text chat message.
+
+    :ivar role: Role system, user or assistant.
+    :ivar content: Text of up to 100 000 characters.
+    """
 
     model_config = ConfigDict(extra="forbid")
 
@@ -103,7 +119,10 @@ class Message(BaseModel):
 
 
 class StreamOptions(BaseModel):
-    """Streaming response options."""
+    """Streaming response options.
+
+    :ivar include_usage: Include token usage in a separate stream event.
+    """
 
     model_config = ConfigDict(extra="forbid")
 
@@ -111,7 +130,19 @@ class StreamOptions(BaseModel):
 
 
 class ChatRequest(BaseModel):
-    """Text generation request parameters."""
+    """Text generation request parameters.
+
+    :ivar model: Public model name.
+    :ivar messages: One to one hundred messages.
+    :ivar stream: Stream the response SSE.
+    :ivar stream_options: Additional stream options.
+    :ivar temperature: Sampling temperature from 0 to 2.
+    :ivar top_p: Token selection threshold from 0 to 1, excluding 0.
+    :ivar max_completion_tokens: Response token limit from 0 to 4096.
+    :ivar max_tokens: Legacy alternative limit from 0 to 4096.
+    :ivar n: Number of completions. Supported 1.
+    :ivar user: Optional user label up to 256 characters.
+    """
 
     model_config = ConfigDict(extra="forbid")
 
@@ -184,6 +215,11 @@ async def models(auth=Depends(active_key)):
 
 
 def sse(data: dict) -> str:
+    """Encode an object as an event of type Server-Sent Events.
+
+    :param data: Object serializable to JSON.
+    :returns: SSE line with a trailing blank line.
+    """
     return f"data: {json.dumps(data, ensure_ascii=False)}\n\n"
 
 
@@ -246,6 +282,10 @@ async def chat_completions(request: Request, auth=Depends(active_key)):
     )
 
     async def record_usage():
+        """Record provider usage for the current client key.
+
+        :returns: Usage dictionary or None, if omitted by the provider.
+        """
         usage = metadata.get("usage")
         if usage is not None:
             await keys_dao.add_tokens_used(token, usage["total_tokens"])
@@ -288,6 +328,12 @@ async def chat_completions(request: Request, auth=Depends(active_key)):
     chunk_base = {**base, "object": "chat.completion.chunk"}
 
     def event(delta: dict, finish_reason: str | None = None):
+        """Build one streaming response chunk.
+
+        :param delta: Assistant message delta.
+        :param finish_reason: Finish reason or None.
+        :returns: Serialized SSE event.
+        """
         return sse(
             {
                 **chunk_base,
@@ -302,6 +348,10 @@ async def chat_completions(request: Request, auth=Depends(active_key)):
         )
 
     async def events():
+        """Forward response chunks and close the provider stream.
+
+        :returns: Asynchronous event iterator SSE.
+        """
         try:
             async with aclosing(response):
                 yield event({"role": "assistant"})

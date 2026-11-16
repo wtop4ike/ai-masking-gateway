@@ -1,3 +1,5 @@
+"""Create and verify administrator sessions using JWTs."""
+
 import secrets
 from datetime import datetime, timedelta, timezone
 
@@ -14,7 +16,7 @@ class Session:
     def sign(self) -> str:
         """Sign a JWT valid for 3600 seconds.
 
-        @return: Signed JWT for the administrator session.
+        :returns: Signed JWT for the administrator session.
         """
         expires_at = datetime.now(timezone.utc) + timedelta(seconds=3600)
         return jwt.encode(
@@ -26,8 +28,8 @@ class Session:
     def verify(self, token: str) -> bool:
         """Verify the signature, JWT expiration and administrator flag.
 
-        @param token: JWT for the administrator session.
-        @return: C{True}, for a valid administrator JWT, otherwise C{False}.
+        :param token: JWT for the administrator session.
+        :returns: ``True``, for a valid administrator JWT, otherwise ``False``.
         """
         try:
             claims = jwt.decode(
