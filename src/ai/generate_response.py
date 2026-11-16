@@ -30,6 +30,8 @@ async def generate_response(
     :param metadata: Dictionary for the finish reason and token usage.
     :returns: Response chunks.
     :raises TimeoutError: Provider timed out.
+
+    Configure the outbound proxy via ``UPSTREAM_PROXY_URL``.
     """
     base_url = api_url.rstrip("/")
     endpoint = api_endpoint.strip("/")

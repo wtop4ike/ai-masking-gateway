@@ -21,13 +21,21 @@ ALIAS_PATTERN = re.compile(r"\[SECRET_[0-9a-f]{32}\]")
 
 
 async def load_secret_rules() -> str:
-    """Return saved rules or defaults."""
+    """Read active detection rules.
+
+    :returns: Saved rules or built-in patterns for API keys.
+    """
     rules = await get_secret_rules()
     return DEFAULT_RULES if rules is None else rules
 
 
 def compile_secret_rules(rules: str) -> list[regex.Pattern]:
-    """Validate and compile one expression per line."""
+    """Compile detection rules from text.
+
+    :param rules: One regular expression per line.
+    :returns: List of compiled expressions.
+    :raises ValueError: Invalid expression or rule limit exceeded.
+    """
     patterns = []
     for line_no, line in enumerate(rules.splitlines(), start=1):
         if not line.strip():
@@ -42,7 +50,13 @@ def compile_secret_rules(rules: str) -> list[regex.Pattern]:
 
 
 def secret_spans(text: str, patterns: list[regex.Pattern]) -> list[tuple[int, int]]:
-    """Merge overlaps to avoid exposing part of a secret."""
+    """Find matches and merge overlapping ranges.
+
+    :param text: Original text.
+    :param patterns: Compiled rules.
+    :returns: Pairs of start and exclusive end indices.
+    :raises TimeoutError: Search timed out.
+    """
     spans = sorted(
         match.span()
         for pattern in patterns
@@ -60,14 +74,24 @@ def secret_spans(text: str, patterns: list[regex.Pattern]) -> list[tuple[int, in
 
 
 def restore_secrets(text: str, originals: dict[str, str]) -> str:
-    """Restore secrets detected in the current request."""
+    """Restore original values from exact aliases.
+
+    :param text: Provider response.
+    :param originals: Mapping of aliases to original values.
+    :returns: Text with restored values.
+    """
     return ALIAS_PATTERN.sub(
         lambda match: originals.get(match.group(), match.group()), text
     )
 
 
 def split_pending(text: str, originals: dict[str, str]) -> tuple[str, str]:
-    """Split the chunk suffix if it may start an alias."""
+    """Split an incomplete alias at a chunk boundary.
+
+    :param text: Buffered suffix and new chunk.
+    :param originals: Mapping of aliases to original values.
+    :returns: Text ready to emit and buffered suffix.
+    """
     start = text.rfind("[")
     if start != -1:
         tail = text[start:]
@@ -81,15 +105,20 @@ async def redact_messages(
 ) -> tuple[list[dict], dict[str, str]]:
     """Replace detected API keys with stable aliases.
 
-    @param messages: Text message history.
-    @param user: Client ID for statistics.
-    @return: Masked history and original values for the response.
+    :param messages: Text message history.
+    :param user: Client ID for statistics.
+    :returns: Masked history and original values for the response.
     """
     patterns = compile_secret_rules(await load_secret_rules())
     key = None
     originals = {}
 
     async def redact(text: str) -> str:
+        """Replace matches with aliases and collect original values.
+
+        :param text: Single message text.
+        :returns: Text sent to the provider.
+        """
         nonlocal key
         parts = []
         end = 0
