@@ -1,7 +1,7 @@
 """Asynchronous requests to an OpenAI-compatible API."""
 
 from openai import APITimeoutError, AsyncOpenAI, DefaultAsyncHttpxClient
-
+import os
 from .prompt_secrets import redact_messages, restore_secrets, split_pending
 
 
