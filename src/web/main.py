@@ -1,10 +1,12 @@
 """Gateway HTTP API and FastAPI application lifecycle."""
 
 import json
+import logging
 import secrets
 from contextlib import aclosing, asynccontextmanager
 from hashlib import sha256
 from pathlib import Path
+from sqlite3 import Error as SQLiteError
 from time import time
 from typing import Literal
 from uuid import uuid4
@@ -30,28 +32,38 @@ async def lifespan(app: FastAPI):
     """Open the database and logs for the application lifetime.
 
     :param app: Instance of FastAPI to store the logger.
+    :raises ConfigError: Required setting missing.
     :raises OSError: Key file or log directory unavailable.
+    :raises SQLiteError: Database failed to open or initialize.
     :raises ValueError: Invalid key length or corrupt log.
     """
-    logger = AuditLogger(
-        get_required_env("MASTER_KEY_PATH"),
-        get_required_env("LOG_DIR", "logs"),
-    )
-    app.state.audit_logger = logger
+    logger = None
     try:
-        await init_db(get_required_env("DB_PATH"))
+        try:
+            db_path = get_required_env("DB_PATH")
+            logger = AuditLogger(
+                get_required_env("MASTER_KEY_PATH"),
+                get_required_env("LOG_DIR", "logs"),
+            )
+            await init_db(db_path)
+        except (OSError, SQLiteError, ValueError) as exc:
+            logging.getLogger("uvicorn.error").error("Gateway startup failed: %s", exc)
+            raise
+        app.state.audit_logger = logger
         logger.system_logger.info("gateway_started")
         try:
             yield
         finally:
             logger.system_logger.info("gateway_stopped")
     finally:
-        logger.close()
+        if logger is not None:
+            logger.close()
 
 
 app = FastAPI(lifespan=asynccontextmanager(lifespan))
 web_dir = Path(__file__).parent
-app.mount("/static", StaticFiles(directory=web_dir / "static"), name="static")
+static_dir = Path(get_required_env("STATIC_DIR", "") or web_dir / "static").expanduser()
+app.mount("/static", StaticFiles(directory=static_dir), name="static")
 ADMIN_SESSION = Session()
 
 
