@@ -3,6 +3,7 @@
 import asyncio
 
 import aiosqlite
+import pytest
 
 from src.database import connection
 
@@ -27,3 +28,8 @@ def test_init_db_idempotent(tmp_path):
     asyncio.run(connection.init_db(path))
     asyncio.run(connection.init_db(path))
     assert {"keys", "secrets"} <= _tables(path)
+
+
+def test_init_db_rejects_directory(tmp_path):
+    with pytest.raises(aiosqlite.OperationalError):
+        asyncio.run(connection.init_db(str(tmp_path)))
