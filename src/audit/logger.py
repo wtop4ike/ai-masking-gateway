@@ -13,7 +13,15 @@ from .hmac_chain import HMACChainManager
 
 
 class AuditLogger:
-    """Manage audit, security and system logs."""
+    """Manage audit, security and system logs.
+
+    :ivar chain_manager: Audit log signature manager.
+    :ivar audit_logger: Action logger.
+    :ivar security_logger: Incident logger.
+    :ivar system_logger: Application lifecycle logger.
+    :ivar master_key_path: Master key path.
+    :ivar log_dir: Log directory.
+    """
 
     def __init__(self, master_key_path, log_dir):
         """Create logs and load the signing key.

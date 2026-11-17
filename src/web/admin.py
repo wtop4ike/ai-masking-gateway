@@ -1,3 +1,5 @@
+"""Gateway administration routes."""
+
 from hashlib import sha256
 from pathlib import Path
 from sqlite3 import IntegrityError
@@ -16,18 +18,41 @@ templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
 
 
 def record_id(value: str) -> str:
+    """Compute a record ID for the dashboard form.
+
+    :param value: Value requiring a stable ID.
+    :returns: SHA-256 digest in hexadecimal.
+    """
     return sha256(value.encode()).hexdigest()
 
 
 def admin_router(session, generate_api_key):
+    """Create login pages and protected dashboard routes.
+
+    :param session: Session signer and verifier.
+    :param generate_api_key: Asynchronous token generator.
+    :returns: Router with public and protected pages.
+    """
     public = APIRouter()
 
     @public.get("/")
     async def login_page():
+        """Serve the administrator login form.
+
+        :returns: HTML login page.
+        """
         return FileResponse(Path(__file__).parent / "templates" / "login.html")
 
     @public.post("/")
     def login(request: Request, login: str = Form(), password: str = Form()):
+        """Verify credentials and set the session cookie.
+
+        :param request: Request determining the scheme HTTP or HTTPS.
+        :param login: Administrator username.
+        :param password: Password from the form.
+        :returns: Redirect to the key list.
+        :raises HTTPException: Invalid credentials or missing login settings.
+        """
         admin_login = get_required_env("ADMIN_LOGIN", default="")
         password_hash = get_required_env("ADMIN_PASSWORD_HASH", default="")
         if not admin_login or not password_hash:
@@ -54,6 +79,12 @@ def admin_router(session, generate_api_key):
         return response
 
     def require_admin(request: Request):
+        """Verify the cookie of the administrator session.
+
+        :param request: Request to a protected route.
+        :returns: None for a valid session.
+        :raises HTTPException: Redirect to login for an invalid session.
+        """
         token = request.cookies.get("admin_session", "")
         if not session.verify(token):
             raise HTTPException(303, headers={"Location": "/"})
@@ -61,6 +92,12 @@ def admin_router(session, generate_api_key):
     router = APIRouter(prefix="/admin", dependencies=[Depends(require_admin)])
 
     async def render_keys(request, issued_key=None):
+        """Render keys and available bindings.
+
+        :param request: Administrator request.
+        :param issued_key: Newly issued token or None.
+        :returns: HTML response listing keys.
+        """
         keys = await keys_dao.get_all_keys()
         secrets = await secrets_dao.get_all_secrets()
         return templates.TemplateResponse(
@@ -76,6 +113,11 @@ def admin_router(session, generate_api_key):
 
     @router.get("/keys")
     async def list_keys(request: Request):
+        """Show client keys.
+
+        :param request: Administrator request.
+        :returns: HTML key list page.
+        """
         return await render_keys(request)
 
     @router.post("/keys")
@@ -138,7 +180,12 @@ def admin_router(session, generate_api_key):
 
     @router.post("/secrets/rules")
     async def update_rules(rules: str = Form("", max_length=10_000)):
-        """Validate and save secret detection rules."""
+        """Validate and save secret detection rules.
+
+        :param rules: Text containing regular expressions.
+        :returns: Redirect to the secrets page.
+        :raises HTTPException: Cannot compile rules.
+        """
         try:
             compile_secret_rules(rules)
         except ValueError as exc:
@@ -148,6 +195,11 @@ def admin_router(session, generate_api_key):
 
     @router.get("/secrets")
     async def list_secrets(request: Request):
+        """Show aliases, statistics and detection rules.
+
+        :param request: Administrator request.
+        :returns: HTML secrets page.
+        """
         secrets = await secrets_dao.get_all_secrets()
         return templates.TemplateResponse(
             request,

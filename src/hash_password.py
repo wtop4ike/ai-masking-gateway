@@ -1,3 +1,5 @@
+"""Generate a bcrypt hash of the administrator password."""
+
 from getpass import getpass
 
 import bcrypt
@@ -6,8 +8,8 @@ import bcrypt
 def generate_password_hash(password: str) -> str:
     """Generate a bcrypt password hash with a random salt.
 
-    @param password: Password string.
-    @return: bcrypt hash as an ASCII string.
+    :param password: Password string.
+    :returns: bcrypt hash as an ASCII string.
     """
     password_bytes = password.encode("utf-8")
     salt = bcrypt.gensalt()

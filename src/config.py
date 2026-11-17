@@ -13,10 +13,10 @@ _LOGIN_RE = re.compile(r"^[a-zA-Z0-9_-]+$")
 def get_required_env(key: str, default=None):
     """Read an environment variable and trim whitespace.
 
-    @param key: Environment variable name.
-    @param default: Fallback value for an unset variable.
-    @return: Variable value or default.
-    @raise SystemExit: Required variable missing.
+    :param key: Environment variable name.
+    :param default: Fallback value for an unset variable.
+    :returns: Variable value or default.
+    :raises SystemExit: Required variable missing.
     """
     value = os.environ.get(key)
     if value is None:
@@ -30,8 +30,8 @@ def get_required_env(key: str, default=None):
 def _fail(msg: str):
     """Print the configuration error and exit.
 
-    @param msg: Error message.
-    @raise SystemExit: Exit with code 1.
+    :param msg: Error message.
+    :raises SystemExit: Exit with code 1.
     """
     print(f"FATAL: {msg}", file=sys.stderr)
     sys.exit(1)
@@ -40,8 +40,8 @@ def _fail(msg: str):
 def validate_config() -> dict:
     """Validate application and SQLite settings database path.
 
-    @return: Validated settings dictionary.
-    @raise SystemExit: Missing or invalid settings.
+    :returns: Validated settings dictionary.
+    :raises SystemExit: Missing or invalid settings.
     """
     db_path = get_required_env("DB_PATH")
     admin_login = get_required_env("ADMIN_LOGIN")
@@ -78,7 +78,7 @@ def validate_config() -> dict:
 def get_config() -> dict:
     """Return validated application configuration.
 
-    @return: Dictionary of application and SQLite settings.
-    @raise SystemExit: Configuration validation failed.
+    :returns: Dictionary of application and SQLite settings.
+    :raises SystemExit: Configuration validation failed.
     """
     return validate_config()
