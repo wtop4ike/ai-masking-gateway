@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import aiosqlite
 
 from src.config import get_config
@@ -20,6 +22,8 @@ async def init_db(db_path: str | None = None) -> None:
     """
 
     path = db_path if db_path is not None else get_config()["DB_PATH"]
+    if Path(path).is_dir():
+        raise aiosqlite.OperationalError("DB_PATH must point to a database file")
     async with aiosqlite.connect(path) as db:
         await db.execute("PRAGMA secure_delete=ON")
         await db.execute("BEGIN IMMEDIATE")
