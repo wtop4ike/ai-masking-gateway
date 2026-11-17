@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import os
 import re
-import sys
 from pathlib import Path
 
 _LOGIN_RE = re.compile(r"^[a-zA-Z0-9_-]+$")
+
+
+class ConfigError(ValueError):
+    """Missing or invalid required setting."""
 
 
 def get_required_env(key: str, default=None):
@@ -16,32 +19,30 @@ def get_required_env(key: str, default=None):
     :param key: Environment variable name.
     :param default: Fallback value for an unset variable.
     :returns: Variable value or default.
-    :raises SystemExit: Required variable missing.
+    :raises ConfigError: Required variable missing.
     """
     value = os.environ.get(key)
     if value is None:
         if default is None:
-            print(f"FATAL: Missing required env var: {key}", file=sys.stderr)
-            sys.exit(1)
+            raise ConfigError(f"Missing required env var: {key}")
         return default
     return value.strip()
 
 
 def _fail(msg: str):
-    """Print the configuration error and exit.
+    """Raise an exception explaining the configuration error.
 
     :param msg: Error message.
-    :raises SystemExit: Exit with code 1.
+    :raises ConfigError: Provided error description.
     """
-    print(f"FATAL: {msg}", file=sys.stderr)
-    sys.exit(1)
+    raise ConfigError(msg)
 
 
 def validate_config() -> dict:
     """Validate application and SQLite settings database path.
 
     :returns: Validated settings dictionary.
-    :raises SystemExit: Missing or invalid settings.
+    :raises ConfigError: Missing or invalid settings.
     """
     db_path = get_required_env("DB_PATH")
     admin_login = get_required_env("ADMIN_LOGIN")
@@ -79,6 +80,6 @@ def get_config() -> dict:
     """Return validated application configuration.
 
     :returns: Dictionary of application and SQLite settings.
-    :raises SystemExit: Configuration validation failed.
+    :raises ConfigError: Configuration validation failed.
     """
     return validate_config()

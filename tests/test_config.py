@@ -15,24 +15,20 @@ def _set_valid(monkeypatch, tmp_path):
     monkeypatch.setenv("MASTER_KEY_PATH", str(key_file))
 
 
-def test_missing_required_var_exits(monkeypatch, tmp_path, capsys):
+def test_missing_required_var_raises(monkeypatch, tmp_path):
     _set_valid(monkeypatch, tmp_path)
     monkeypatch.delenv("ADMIN_PASSWORD_HASH", raising=False)
 
-    with pytest.raises(SystemExit):
+    with pytest.raises(cfg.ConfigError, match="ADMIN_PASSWORD_HASH"):
         cfg.validate_config()
 
-    assert "ADMIN_PASSWORD_HASH" in capsys.readouterr().err
 
-
-def test_short_admin_login_exits(monkeypatch, tmp_path, capsys):
+def test_short_admin_login_raises(monkeypatch, tmp_path):
     _set_valid(monkeypatch, tmp_path)
     monkeypatch.setenv("ADMIN_LOGIN", "ab")
 
-    with pytest.raises(SystemExit):
+    with pytest.raises(cfg.ConfigError, match="ADMIN_LOGIN"):
         cfg.validate_config()
-
-    assert "LOGIN" in capsys.readouterr().err.upper()
 
 
 def test_valid_config_returns_dict(monkeypatch, tmp_path):

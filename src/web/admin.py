@@ -14,7 +14,10 @@ from ..ai.prompt_secrets import compile_secret_rules, load_secret_rules
 from ..config import get_required_env
 from ..database import gateways, keys_dao, secrets_dao
 
-templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
+templates_dir = Path(
+    get_required_env("TEMPLATES_DIR", "") or Path(__file__).parent / "templates"
+).expanduser()
+templates = Jinja2Templates(directory=templates_dir)
 
 
 def record_id(value: str) -> str:
@@ -41,7 +44,7 @@ def admin_router(session, generate_api_key):
 
         :returns: HTML login page.
         """
-        return FileResponse(Path(__file__).parent / "templates" / "login.html")
+        return FileResponse(templates_dir / "login.html")
 
     @public.post("/")
     def login(request: Request, login: str = Form(), password: str = Form()):
