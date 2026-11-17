@@ -15,6 +15,8 @@ async def init_db(db_path: str | None = None) -> None:
     :raises aiosqlite.DatabaseError: Unknown schema or inaccessible database.
     :param db_path: Path to the SQLite file. Defaults to the configured value.
     :returns: None.
+
+    The masking rules table stores all shared rules in one row.
     """
 
     path = db_path if db_path is not None else get_config()["DB_PATH"]
@@ -33,7 +35,6 @@ async def init_db(db_path: str | None = None) -> None:
             )
         """
         )
-        # One record stores all masking rules.
         await db.execute(
             """
             CREATE TABLE IF NOT EXISTS secret_rules (

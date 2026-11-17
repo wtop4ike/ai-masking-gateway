@@ -54,6 +54,8 @@ async def save_gateway(
     :param models: Public names and corresponding provider IDs.
     :raises ValueError: New connections require a key.
     :raises aiosqlite.IntegrityError: Public name already in use.
+
+    When changing the URL resubmit the API key.
     """
     async with aiosqlite.connect(get_required_env("DB_PATH")) as db:
         await db.execute("BEGIN IMMEDIATE")
@@ -85,7 +87,10 @@ async def save_gateway(
 
 
 async def list_gateways() -> dict:
-    """Return connections and bindings without credentials."""
+    """Read connections and model bindings for the dashboard.
+
+    :returns: URL, status and models indexed by connection name.
+    """
     async with aiosqlite.connect(get_required_env("DB_PATH")) as db:
         rows = await db.execute_fetchall(
             """
@@ -107,6 +112,9 @@ async def resolve_model(alias: str) -> tuple[str, str, str] | None:
 
     :param alias: Requested public model name.
     :returns: Route settings or None for an unavailable model.
+
+    :raises OSError: Master key file unavailable.
+    :raises cryptography.exceptions.InvalidTag: Cannot decrypt provider key.
     """
     async with aiosqlite.connect(get_required_env("DB_PATH")) as db:
         rows = await db.execute_fetchall(
