@@ -83,3 +83,11 @@ def get_config() -> dict:
     :raises ConfigError: Configuration validation failed.
     """
     return validate_config()
+
+
+def get_upstream_proxy_url() -> str | None:
+    """Read the optional proxy URL for outbound API requests.
+
+    :returns: URL from UPSTREAM_PROXY_URL or None for a direct connection.
+    """
+    return get_required_env("UPSTREAM_PROXY_URL", "") or None
