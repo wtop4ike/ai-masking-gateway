@@ -45,11 +45,15 @@ def compile_secret_rules(rules: str) -> list[regex.Pattern]:
         try:
             patterns.append(regex.compile(line))
         except regex.error:
-            raise ValueError(f"Invalid regular expression on line {line_no}.") from None
+            raise ValueError(
+                f"Invalid regular expression on line {line_no}."
+            ) from None
     return patterns
 
 
-def secret_spans(text: str, patterns: list[regex.Pattern]) -> list[tuple[int, int]]:
+def secret_spans(
+    text: str, patterns: list[regex.Pattern]
+) -> list[tuple[int, int]]:
     """Find matches and merge overlapping ranges.
 
     :param text: Original text.
@@ -95,7 +99,9 @@ def split_pending(text: str, originals: dict[str, str]) -> tuple[str, str]:
     start = text.rfind("[")
     if start != -1:
         tail = text[start:]
-        if any(alias.startswith(tail) and alias != tail for alias in originals):
+        if any(
+            alias.startswith(tail) and alias != tail for alias in originals
+        ):
             return text[:start], tail
     return text, ""
 
@@ -129,7 +135,9 @@ async def redact_messages(
                 if len(key) != 32:
                     raise ValueError("MASTER_KEY_PATH must contain 32 bytes")
             digest = hmac.digest(key, secret.encode(), "sha256").hex()
-            alias = await register_secret(digest, f"[SECRET_{uuid4().hex}]", user)
+            alias = await register_secret(
+                digest, f"[SECRET_{uuid4().hex}]", user
+            )
             originals[alias] = secret
             parts.extend((text[end:start], alias))
             end = stop

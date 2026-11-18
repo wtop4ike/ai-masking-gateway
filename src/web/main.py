@@ -47,7 +47,9 @@ async def lifespan(app: FastAPI):
             )
             await init_db(db_path)
         except (OSError, SQLiteError, ValueError) as exc:
-            logging.getLogger("uvicorn.error").error("Gateway startup failed: %s", exc)
+            logging.getLogger("uvicorn.error").error(
+                "Gateway startup failed: %s", exc
+            )
             raise
         app.state.audit_logger = logger
         logger.system_logger.info("gateway_started")
@@ -62,7 +64,9 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=asynccontextmanager(lifespan))
 web_dir = Path(__file__).parent
-static_dir = Path(get_required_env("STATIC_DIR", "") or web_dir / "static").expanduser()
+static_dir = Path(
+    get_required_env("STATIC_DIR", "") or web_dir / "static"
+).expanduser()
 app.mount("/static", StaticFiles(directory=static_dir), name="static")
 ADMIN_SESSION = Session()
 
@@ -197,7 +201,9 @@ async def active_key(
         request.client.host if request.client else None,
         "Client key validation failed",
     )
-    raise HTTPException(401, "Invalid API key", headers={"WWW-Authenticate": "Bearer"})
+    raise HTTPException(
+        401, "Invalid API key", headers={"WWW-Authenticate": "Bearer"}
+    )
 
 
 @app.get("/health")
@@ -220,7 +226,12 @@ async def models(auth=Depends(active_key)):
     return {
         "object": "list",
         "data": [
-            {"id": model, "object": "model", "created": 0, "owned_by": "gateway"}
+            {
+                "id": model,
+                "object": "model",
+                "created": 0,
+                "owned_by": "gateway",
+            }
             for model in key["models_allow"]
         ],
     }
@@ -278,7 +289,12 @@ async def chat_completions(request: Request, auth=Depends(active_key)):
     base = {"id": completion_id, "created": int(time()), "model": chat.model}
     metadata = {}
     options = chat.model_dump(
-        include={"temperature", "top_p", "max_completion_tokens", "max_tokens"},
+        include={
+            "temperature",
+            "top_p",
+            "max_completion_tokens",
+            "max_tokens",
+        },
         exclude_none=True,
     )
     response = generate_response(
@@ -373,7 +389,11 @@ async def chat_completions(request: Request, auth=Depends(active_key)):
                     yield event({"content": text})
             usage = await record_usage()
             yield event({}, metadata.get("finish_reason"))
-            if chat.stream_options and chat.stream_options.include_usage and usage:
+            if (
+                chat.stream_options
+                and chat.stream_options.include_usage
+                and usage
+            ):
                 yield sse({**chunk_base, "choices": [], "usage": usage})
         except Exception:
             yield sse({"error": {"message": "Upstream stream failed"}})
