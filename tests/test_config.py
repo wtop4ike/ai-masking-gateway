@@ -42,3 +42,11 @@ def test_valid_config_returns_dict(monkeypatch, tmp_path):
     assert config["DB_PATH"] == str(tmp_path / "data" / "gateway.db")
     assert len(config["ADMIN_PASSWORD_HASH"]) >= 60
     assert config["ADMIN_LOGIN"] == "admin"
+
+
+def test_get_config_requires_database_path(monkeypatch, tmp_path):
+    _set_valid(monkeypatch, tmp_path)
+    monkeypatch.delenv("DB_PATH")
+
+    with pytest.raises(cfg.ConfigError, match="DB_PATH"):
+        cfg.get_config()

@@ -21,7 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from ..ai import generate_response
 from ..audit.logger import AuditLogger
-from ..config import get_required_env
+from ..config import get_log_paths, get_required_env
 from ..database import gateways, keys_dao
 from ..database.connection import init_db
 from .admin import admin_router
@@ -43,7 +43,7 @@ async def lifespan(app: FastAPI):
             db_path = get_required_env("DB_PATH")
             logger = AuditLogger(
                 get_required_env("MASTER_KEY_PATH"),
-                get_required_env("LOG_DIR", "logs"),
+                **get_log_paths(),
             )
             await init_db(db_path)
         except (OSError, SQLiteError, ValueError) as exc:

@@ -23,24 +23,36 @@ class AuditLogger:
     :ivar log_dir: Log directory.
     """
 
-    def __init__(self, master_key_path, log_dir):
+    def __init__(
+        self,
+        master_key_path,
+        log_dir="logs",
+        *,
+        audit_path=None,
+        security_path=None,
+        system_path=None,
+    ):
         """Create logs and load the signing key.
 
         :param master_key_path: Key file path.
-        :param log_dir: Log directory.
+        :param log_dir: Default log directory.
+        :param audit_path: Audit log path.
+        :param security_path: Incident log path.
+        :param system_path: System log path.
         """
         self._audit_lock = Lock()
         self.master_key_path = Path(master_key_path)
         self.log_dir = Path(log_dir)
-        audit_dir = self.log_dir / "audit"
-        security_dir = self.log_dir / "security"
-        system_dir = self.log_dir / "system"
-        for d in (audit_dir, security_dir, system_dir):
-            d.mkdir(parents=True, exist_ok=True)
+        self._audit_path = Path(audit_path or self.log_dir / "audit/audit.log")
+        self._security_path = Path(
+            security_path or self.log_dir / "security/security.log"
+        )
+        self._system_path = Path(
+            system_path or self.log_dir / "system/system.log"
+        )
+        for path in (self._audit_path, self._security_path, self._system_path):
+            path.parent.mkdir(parents=True, exist_ok=True)
 
-        self._audit_path = audit_dir / "audit.log"
-        self._security_path = security_dir / "security.log"
-        self._system_path = system_dir / "system.log"
         master_key_bytes = self.master_key_path.read_bytes()
         if len(master_key_bytes) != 32:
             raise ValueError("The audit key must contain 32 bytes")

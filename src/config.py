@@ -91,3 +91,20 @@ def get_upstream_proxy_url() -> str | None:
     :returns: URL from UPSTREAM_PROXY_URL or None for a direct connection.
     """
     return get_required_env("UPSTREAM_PROXY_URL", "") or None
+
+
+def get_log_paths() -> dict[str, Path]:
+    """Read three log paths with fallbacks under LOG_DIR.
+
+    :returns: Audit, incident and system log paths.
+    """
+    log_dir = Path(get_required_env("LOG_DIR", "logs") or "logs")
+    defaults = {
+        "audit_path": ("AUDIT_LOG_PATH", "audit/audit.log"),
+        "security_path": ("SECURITY_LOG_PATH", "security/security.log"),
+        "system_path": ("SYSTEM_LOG_PATH", "system/system.log"),
+    }
+    return {
+        name: Path(get_required_env(env, "") or log_dir / relative)
+        for name, (env, relative) in defaults.items()
+    }
