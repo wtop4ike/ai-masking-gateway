@@ -34,3 +34,29 @@ def test_admin_saves_and_validates_masking_rules(
         assert rule in response.text
         assert client.post(route, data={"rules": "["}).status_code == 400
         assert rule in client.get("/admin/secrets").text
+
+
+def test_admin_login_rejects_wrong_password_and_accepts_correct_password(
+    monkeypatch,
+):
+    monkeypatch.setenv("ADMIN_LOGIN", "admin")
+    password_hash = bcrypt.hashpw(b"test-pass", bcrypt.gensalt(rounds=4))
+    monkeypatch.setenv("ADMIN_PASSWORD_HASH", password_hash.decode())
+    client = TestClient(app)
+
+    rejected = client.post(
+        "/",
+        data={"login": "admin", "password": "wrong"},
+        follow_redirects=False,
+    )
+    assert rejected.status_code == 401
+    assert "admin_session" not in rejected.cookies
+
+    accepted = client.post(
+        "/",
+        data={"login": "admin", "password": "test-pass"},
+        follow_redirects=False,
+    )
+    assert accepted.status_code == 303
+    assert accepted.headers["location"] == "/admin/keys"
+    assert accepted.cookies.get("admin_session")
