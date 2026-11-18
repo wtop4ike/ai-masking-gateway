@@ -45,6 +45,15 @@ def test_verify_existing_chain(tmp_path):
     assert HMACChainManager(KEY, path).last_hmac == records[-1]["hmac"]
 
 
+def test_sign_rejects_invalid_data(tmp_path):
+    manager = HMACChainManager(KEY, tmp_path / "audit.log")
+
+    with pytest.raises(TypeError):
+        manager.sign({"action": object()})
+
+    assert manager.last_hmac == "genesis"
+
+
 @pytest.mark.parametrize(
     ("change", "line_number"),
     [("edit", 1), ("remove", 2), ("reorder", 1), ("invalid_json", 3)],
