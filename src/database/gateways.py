@@ -13,7 +13,9 @@ from src.config import get_required_env
 def _cipher() -> AESGCM:
     """Create a provider key cipher using a separately derived key."""
     master = Path(get_required_env("MASTER_KEY_PATH")).read_bytes()
-    return AESGCM(hmac.digest(master, b"gateway-provider-credentials-v1", "sha256"))
+    return AESGCM(
+        hmac.digest(master, b"gateway-provider-credentials-v1", "sha256")
+    )
 
 
 async def init_gateways(db: aiosqlite.Connection) -> None:
@@ -70,7 +72,9 @@ async def save_gateway(
                 (name,),
             )
             if not rows or rows[0][0] != url:
-                raise ValueError("Provide an API key for a new connection or URL")
+                raise ValueError(
+                    "Provide an API key for a new connection or URL"
+                )
             credential = rows[0][1]
         await db.execute(
             "INSERT INTO upstream_gateways VALUES (?, ?, ?, ?) "
@@ -78,7 +82,9 @@ async def save_gateway(
             "credential=excluded.credential, enabled=excluded.enabled",
             (name, url, credential, enabled),
         )
-        await db.execute("DELETE FROM upstream_models WHERE gateway=?", (name,))
+        await db.execute(
+            "DELETE FROM upstream_models WHERE gateway=?", (name,)
+        )
         await db.executemany(
             "INSERT INTO upstream_models VALUES (?, ?, ?)",
             [(alias, name, model) for alias, model in models.items()],
@@ -101,7 +107,9 @@ async def list_gateways() -> dict:
         )
     result = {}
     for name, url, enabled, alias, model in rows:
-        gateway = result.setdefault(name, dict(url=url, enabled=enabled, models={}))
+        gateway = result.setdefault(
+            name, dict(url=url, enabled=enabled, models={})
+        )
         if alias is not None:
             gateway["models"][alias] = model
     return result

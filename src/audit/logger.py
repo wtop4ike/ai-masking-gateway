@@ -108,7 +108,7 @@ class AuditLogger:
             "resource": resource,
             **extra,
         }
-        # Signing and writing must preserve order across threads.
+        # Sign and write events in the same order.
         with self._audit_lock:
             signed = self.chain_manager.sign(data)
             self.audit_logger.info(
@@ -116,7 +116,9 @@ class AuditLogger:
             )
         return event_id
 
-    def log_security_event(self, level, threat_type, source_ip, details) -> None:
+    def log_security_event(
+        self, level, threat_type, source_ip, details
+    ) -> None:
         """Record a security event as JSON.
 
         :param level: Event severity.
@@ -150,7 +152,11 @@ class AuditLogger:
 
     def close(self) -> None:
         """Release file handlers after shutdown."""
-        for logger in (self.audit_logger, self.security_logger, self.system_logger):
+        for logger in (
+            self.audit_logger,
+            self.security_logger,
+            self.system_logger,
+        ):
             for handler in list(logger.handlers):
                 logger.removeHandler(handler)
                 handler.close()

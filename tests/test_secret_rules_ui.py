@@ -6,7 +6,9 @@ from fastapi.testclient import TestClient
 from src.web.main import app
 
 
-def test_admin_saves_and_validates_masking_rules(db_path, tmp_path, monkeypatch):
+def test_admin_saves_and_validates_masking_rules(
+    db_path, tmp_path, monkeypatch
+):
     key_path = tmp_path / "master.key"
     key_path.write_bytes(b"k" * 32)
     monkeypatch.setenv("MASTER_KEY_PATH", str(key_path))
@@ -18,9 +20,9 @@ def test_admin_saves_and_validates_masking_rules(db_path, tmp_path, monkeypatch)
     rule = r"\bDEMO-[0-9]{6}\b"
     with TestClient(app) as client:
         assert (
-            client.post(route, data={"rules": rule}, follow_redirects=False).headers[
-                "location"
-            ]
+            client.post(
+                route, data={"rules": rule}, follow_redirects=False
+            ).headers["location"]
             == "/"
         )
         client.post("/", data={"login": "admin", "password": "test-pass"})

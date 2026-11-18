@@ -15,7 +15,8 @@ from ..config import get_required_env
 from ..database import gateways, keys_dao, secrets_dao
 
 templates_dir = Path(
-    get_required_env("TEMPLATES_DIR", "") or Path(__file__).parent / "templates"
+    get_required_env("TEMPLATES_DIR", "")
+    or Path(__file__).parent / "templates"
 ).expanduser()
 templates = Jinja2Templates(directory=templates_dir)
 
@@ -86,7 +87,7 @@ def admin_router(session, generate_api_key):
 
         :param request: Request to a protected route.
         :returns: None for a valid session.
-        :raises HTTPException: Redirect to login for an invalid session.
+        :raises HTTPException: Redirect to login without an active session.
         """
         token = request.cookies.get("admin_session", "")
         if not session.verify(token):
@@ -172,12 +173,18 @@ def admin_router(session, generate_api_key):
                 key_id,
                 limit,
                 [name for name in model_names if name],
-                [secret for secret in secrets if record_id(secret) in selected],
+                [
+                    secret
+                    for secret in secrets
+                    if record_id(secret) in selected
+                ],
             )
         else:
             raise HTTPException(400)
         request.app.state.audit_logger.log_audit_event(
-            "admin", "key_revoked" if action == "revoke" else "key_updated", key_id
+            "admin",
+            "key_revoked" if action == "revoke" else "key_updated",
+            key_id,
         )
         return RedirectResponse("/admin/keys", status_code=303)
 
@@ -218,7 +225,9 @@ def admin_router(session, generate_api_key):
         :returns: Connections and model bindings page.
         """
         return templates.TemplateResponse(
-            request, "gateways.html", {"gateways": await gateways.list_gateways()}
+            request,
+            "gateways.html",
+            {"gateways": await gateways.list_gateways()},
         )
 
     @router.post("/gateways")
@@ -258,16 +267,22 @@ def admin_router(session, generate_api_key):
             for line in bindings.splitlines():
                 if not line.strip():
                     continue
-                alias, _, model = (part.strip() for part in line.partition("="))
+                alias, _, model = (
+                    part.strip() for part in line.partition("=")
+                )
                 if not alias or not model or alias in models:
-                    raise ValueError("Each model requires a unique pair of name=model")
+                    raise ValueError(
+                        "Each model requires a unique pair of name=model"
+                    )
                 models[alias] = model
             await gateways.save_gateway(name, url, api_key, enabled, models)
         except IntegrityError:
             raise HTTPException(409, "Model name already in use") from None
         except ValueError as exc:
             raise HTTPException(400, str(exc)) from None
-        request.app.state.audit_logger.log_audit_event("admin", "gateway_saved", name)
+        request.app.state.audit_logger.log_audit_event(
+            "admin", "gateway_saved", name
+        )
         return RedirectResponse("/admin/gateways", status_code=303)
 
     public.include_router(router)

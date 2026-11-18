@@ -29,7 +29,7 @@ class Session:
         """Verify the signature, JWT expiration and administrator flag.
 
         :param token: JWT for the administrator session.
-        :returns: ``True``, for a valid administrator JWT, otherwise ``False``.
+        :returns: ``True`` for a valid administrator JWT, otherwise False.
         """
         try:
             claims = jwt.decode(

@@ -88,7 +88,9 @@ async def get_secret_rules() -> str | None:
     :returns: Rule text or ``None``, if no rules have been saved.
     """
     async with aiosqlite.connect(_db_path()) as db:
-        async with db.execute("SELECT patterns FROM secret_rules WHERE id=1") as cursor:
+        async with db.execute(
+            "SELECT patterns FROM secret_rules WHERE id=1"
+        ) as cursor:
             row = await cursor.fetchone()
     return row[0] if row is not None else None
 
