@@ -78,3 +78,16 @@ def test_restart_rejects_damaged_chain(tmp_path, change, line_number):
     path.write_text("\n".join(lines), encoding="utf-8")
     with pytest.raises(ValueError, match=f"Line {line_number}:"):
         HMACChainManager(KEY, path)
+
+
+def test_verify_chain_directly(tmp_path):
+    path = tmp_path / "audit.log"
+    manager = HMACChainManager(KEY, path)
+    record = manager.sign({"action": "original"})
+    path.write_text(json.dumps(record), encoding="utf-8")
+    assert manager.verify_chain() == record["hmac"]
+
+    record["action"] = "modified"
+    path.write_text(json.dumps(record), encoding="utf-8")
+    with pytest.raises(ValueError, match="Line 1:"):
+        manager.verify_chain()
