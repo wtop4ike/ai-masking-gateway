@@ -6,6 +6,8 @@ import os
 import re
 from pathlib import Path
 
+from .master_key import read_master_key
+
 _LOGIN_RE = re.compile(r"^[a-zA-Z0-9_-]+$")
 
 
@@ -58,15 +60,10 @@ def validate_config() -> dict:
         Path(db_path).expanduser().parent.mkdir(parents=True, exist_ok=True)
     except OSError as e:
         _fail(f"DB_PATH parent cannot be created: {e}")
-    mk = Path(master_key_path).expanduser()
-    if not mk.is_file():
-        _fail(f"MASTER_KEY_PATH does not exist: {master_key_path}")
     try:
-        size = mk.stat().st_size
-    except OSError as e:
-        _fail(f"MASTER_KEY_PATH not readable: {e}")
-    if size != 32:
-        _fail(f"MASTER_KEY_PATH must be exactly 32 bytes, got {size}")
+        read_master_key(master_key_path)
+    except (OSError, ValueError) as exc:
+        raise ConfigError(f"MASTER_KEY_PATH: {exc}") from exc
 
     return {
         "DB_PATH": db_path,

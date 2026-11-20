@@ -7,6 +7,8 @@ import aiosqlite
 
 from src.config import get_required_env
 
+from .settings_crypto import seal, unseal
+
 
 def _db_path() -> str:
     """Read the path to SQLite.
@@ -92,7 +94,7 @@ async def get_secret_rules() -> str | None:
             "SELECT patterns FROM secret_rules WHERE id=1"
         ) as cursor:
             row = await cursor.fetchone()
-    return row[0] if row is not None else None
+    return unseal(row[0], "secret_rules") if row is not None else None
 
 
 async def save_secret_rules(patterns: str) -> None:
@@ -105,6 +107,6 @@ async def save_secret_rules(patterns: str) -> None:
         await db.execute(
             "INSERT INTO secret_rules (id, patterns) VALUES (1, ?) "
             "ON CONFLICT(id) DO UPDATE SET patterns=excluded.patterns",
-            (patterns,),
+            (seal(patterns, "secret_rules"),),
         )
         await db.commit()
