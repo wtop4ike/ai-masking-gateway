@@ -13,6 +13,11 @@ from src.config import get_required_env
 def _cipher() -> AESGCM:
     """Create a provider key cipher using a separately derived key."""
     master = Path(get_required_env("MASTER_KEY_PATH")).read_bytes()
+<<<<<<< Updated upstream
+=======
+    if len(master) != 32:
+        raise ValueError("The master key must contain 32 bytes")
+>>>>>>> Stashed changes
     return AESGCM(
         hmac.digest(master, b"gateway-provider-credentials-v1", "sha256")
     )
@@ -136,5 +141,10 @@ async def resolve_model(alias: str) -> tuple[str, str, str] | None:
     if not rows:
         return None
     name, url, credential, model = rows[0]
+<<<<<<< Updated upstream
+=======
+    if not isinstance(credential, bytes) or len(credential) < 28:
+        raise ValueError("Corrupt provider key")
+>>>>>>> Stashed changes
     key = _cipher().decrypt(credential[:12], credential[12:], name.encode())
     return url, key.decode(), model
