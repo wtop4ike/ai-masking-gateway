@@ -11,6 +11,23 @@ from src.config import get_required_env
 from .key_storage import fingerprint
 
 
+def _read_list(value: str) -> list[str]:
+    """Read a list of strings from SQLite.
+
+    :param value: JSON in key settings.
+    :returns: Validated list of strings.
+    """
+    try:
+        items = json.loads(value)
+    except (ValueError, TypeError, RecursionError) as exc:
+        raise aiosqlite.DatabaseError("Corrupt key settings") from exc
+    if not isinstance(items, list) or not all(
+        isinstance(item, str) for item in items
+    ):
+        raise aiosqlite.DatabaseError("Expected a list of strings")
+    return items
+
+
 async def _run(sql: str, params: tuple = ()) -> list[aiosqlite.Row]:
     """Execute a SQL query and commit changes.
 
@@ -62,7 +79,7 @@ async def get_models_allow(key: str) -> list[str]:
     r = await _run(
         "SELECT models_allow FROM keys WHERE key_id=?", (fingerprint(key),)
     )
-    return json.loads(r[0][0]) if r else []
+    return _read_list(r[0][0]) if r else []
 
 
 async def set_models_allow(key: str, models: list[str]) -> None:
@@ -87,7 +104,7 @@ async def get_secret_used(key: str) -> list[str]:
     r = await _run(
         "SELECT secret_used FROM keys WHERE key_id=?", (fingerprint(key),)
     )
-    return json.loads(r[0][0]) if r else []
+    return _read_list(r[0][0]) if r else []
 
 
 async def set_secret_used(key: str, secrets: list[str]) -> None:
@@ -133,8 +150,8 @@ async def get_all_keys() -> dict[str, dict[str, Any]]:
     out = {}
     for row in await _run("SELECT * FROM keys"):
         d = dict(row)
-        d["models_allow"] = json.loads(d["models_allow"])
-        d["secret_used"] = json.loads(d["secret_used"])
+        d["models_allow"] = _read_list(d["models_allow"])
+        d["secret_used"] = _read_list(d["secret_used"])
         d["revoke"] = bool(d["revoke"])
         out[d["key_id"]] = d
     return out
@@ -195,7 +212,10 @@ async def get_active_key(key: str) -> dict[str, Any] | None:
     if not rows:
         return None
     data = dict(rows[0])
-    data["models_allow"] = json.loads(data["models_allow"])
+    for field, minimum in (("tokens_used", 0), ("tokens_limits", -1)):
+        if not isinstance(data[field], int) or data[field] < minimum:
+            raise aiosqlite.DatabaseError("Corrupt key quota")
+    data["models_allow"] = _read_list(data["models_allow"])
     return data
 
 

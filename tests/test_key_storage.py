@@ -4,6 +4,7 @@ import asyncio
 import json
 import re
 import sqlite3
+from contextlib import closing
 
 import bcrypt
 import pytest
@@ -17,7 +18,7 @@ from src.web.main import app
 
 
 def create_legacy(path, records):
-    with sqlite3.connect(path) as db:
+    with closing(sqlite3.connect(path)) as db, db:
         db.execute(
             """
             CREATE TABLE keys (
@@ -53,7 +54,7 @@ def test_migration_preserves_access_and_metadata(tmp_path, monkeypatch):
         assert await keys_dao.get_secret_used("client") == ["s1"]
 
     asyncio.run(check())
-    with sqlite3.connect(path) as db:
+    with closing(sqlite3.connect(path)) as db, db:
         assert set(db.execute("SELECT key_id FROM keys")) == {
             (fingerprint("client"),),
             (fingerprint("disabled"),),
@@ -65,7 +66,7 @@ def test_failed_migration_rolls_back(tmp_path):
     create_legacy(path, [(None, 0, -1, "[]", "[]", 0)])
     with pytest.raises(sqlite3.DatabaseError):
         asyncio.run(init_db(str(path)))
-    with sqlite3.connect(path) as db:
+    with closing(sqlite3.connect(path)) as db, db:
         assert db.execute("SELECT key FROM keys").fetchall() == [(None,)]
         assert (
             db.execute(
@@ -95,7 +96,7 @@ def test_http_key_lifecycle(db_path, monkeypatch, tmp_path):
         listing = client.get("/admin/keys").text
         assert token not in listing
         assert f"/admin/keys/{key_id}" in listing
-        with sqlite3.connect(db_path) as db:
+        with closing(sqlite3.connect(db_path)) as db, db:
             assert db.execute("SELECT key_id FROM keys").fetchall() == [
                 (key_id,)
             ]
@@ -183,5 +184,17 @@ def test_adding_usage_for_missing_key_leaves_storage_unchanged(db_path):
 
         assert await keys_dao.get_active_key("missing") is None
         assert await keys_dao.get_active_key("existing") == previous
+
+    asyncio.run(check())
+
+
+def test_existing_key_returns_configured_secrets(db_path):
+    """Return existing key bindings or an empty list if none exist."""
+
+    async def check():
+        await keys_dao.create_key("client")
+        assert await keys_dao.get_secret_used("client") == []
+        await keys_dao.set_secret_used("client", ["s1"])
+        assert await keys_dao.get_secret_used("client") == ["s1"]
 
     asyncio.run(check())
