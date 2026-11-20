@@ -11,9 +11,7 @@ def _set_valid(monkeypatch, tmp_path):
 
     monkeypatch.setenv("DB_PATH", str(tmp_path / "data" / "gateway.db"))
     monkeypatch.setenv("ADMIN_LOGIN", "admin")
-    monkeypatch.setenv(
-        "ADMIN_PASSWORD_HASH", "$2b$12$" + "a" * 53
-    )  # len == 60
+    monkeypatch.setenv("ADMIN_PASSWORD_HASH", "$2b$12$" + "a" * 53)
     monkeypatch.setenv("MASTER_KEY_PATH", str(key_file))
 
 
