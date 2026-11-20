@@ -96,7 +96,9 @@ def test_http_key_lifecycle(db_path, monkeypatch, tmp_path):
         assert token not in listing
         assert f"/admin/keys/{key_id}" in listing
         with sqlite3.connect(db_path) as db:
-            assert db.execute("SELECT key_id FROM keys").fetchall() == [(key_id,)]
+            assert db.execute("SELECT key_id FROM keys").fetchall() == [
+                (key_id,)
+            ]
 
         route = f"/admin/keys/{key_id}"
         saved = client.post(route, data={"action": "save", "models": "demo"})
@@ -123,13 +125,21 @@ def test_http_key_lifecycle(db_path, monkeypatch, tmp_path):
         "key_revoked",
     ]
     assert audit[0]["resource"] == key_id
-    assert HMACChainManager(b"k" * 32, audit_path).last_hmac == audit[-1]["hmac"]
+    assert (
+        HMACChainManager(b"k" * 32, audit_path).last_hmac == audit[-1]["hmac"]
+    )
 
-    security_text = (log_dir / "security" / "security.log").read_text(encoding="utf-8")
+    security_text = (log_dir / "security" / "security.log").read_text(
+        encoding="utf-8"
+    )
     incidents = [json.loads(line) for line in security_text.splitlines()]
-    assert [event["threat_type"] for event in incidents] == ["invalid_api_key"] * 3
+    assert [event["threat_type"] for event in incidents] == [
+        "invalid_api_key"
+    ] * 3
 
-    system_text = (log_dir / "system" / "system.log").read_text(encoding="utf-8")
+    system_text = (log_dir / "system" / "system.log").read_text(
+        encoding="utf-8"
+    )
     assert "gateway_started" in system_text
     assert "gateway_stopped" in system_text
     for log in (audit_text, security_text, system_text):
@@ -137,7 +147,9 @@ def test_http_key_lifecycle(db_path, monkeypatch, tmp_path):
         assert "test-pass" not in log
 
     audit[0]["action"] = "modified"
-    audit_path.write_text("\n".join(map(json.dumps, audit)) + "\n", encoding="utf-8")
+    audit_path.write_text(
+        "\n".join(map(json.dumps, audit)) + "\n", encoding="utf-8"
+    )
     with pytest.raises(ValueError, match="Line 1"):
         with TestClient(app):
             pytest.fail("Gateway started with a corrupt log")
@@ -149,5 +161,27 @@ def test_duplicate_key_preserves_settings(db_path):
         with pytest.raises(sqlite3.IntegrityError):
             await keys_dao.create_key("duplicate", models_allow=["second"])
         assert await keys_dao.get_models_allow("duplicate") == ["first"]
+
+    asyncio.run(check())
+
+
+def test_missing_key_has_no_secrets(db_path):
+    assert asyncio.run(keys_dao.get_secret_used("missing")) == []
+
+
+def test_missing_key_has_no_allowed_models(db_path):
+    assert asyncio.run(keys_dao.get_models_allow("missing")) == []
+
+
+def test_adding_usage_for_missing_key_leaves_storage_unchanged(db_path):
+    async def check():
+        await keys_dao.create_key("existing")
+        previous = await keys_dao.get_active_key("existing")
+        assert previous is not None
+
+        await keys_dao.add_tokens_used("missing", 5)
+
+        assert await keys_dao.get_active_key("missing") is None
+        assert await keys_dao.get_active_key("existing") == previous
 
     asyncio.run(check())
