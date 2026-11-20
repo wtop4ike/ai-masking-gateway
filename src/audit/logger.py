@@ -93,8 +93,8 @@ class AuditLogger:
             logger.removeHandler(h)
             try:
                 h.close()
-            except Exception:
-                pass
+            except OSError:
+                logging.getLogger(__name__).warning("Failed to close log")
         handler = logging.FileHandler(path, encoding="utf-8")
         handler.setFormatter(formatter)
         logger.addHandler(handler)

@@ -69,6 +69,14 @@ def admin_router(session, generate_api_key):
         except ValueError:
             raise HTTPException(503, "Invalid admin password hash") from None
         if login != admin_login or not valid_password:
+            logger = getattr(request.app.state, "audit_logger", None)
+            if logger:
+                logger.log_security_event(
+                    "WARNING",
+                    "admin_login_failed",
+                    request.client.host if request.client else None,
+                    "Login denied",
+                )
             raise HTTPException(401, "Invalid login or password")
         response = RedirectResponse("/admin/keys", status_code=303)
         response.set_cookie(
@@ -145,7 +153,7 @@ def admin_router(session, generate_api_key):
         request: Request,
         key_id: str,
         action: str = Form(),
-        limit: int = Form(-1, ge=-1),
+        limit: int = Form(-1, ge=-1, le=2**63 - 1),
         models: str = Form(""),
         secret_ids: list[str] | None = Form(None),
     ):
@@ -189,9 +197,12 @@ def admin_router(session, generate_api_key):
         return RedirectResponse("/admin/keys", status_code=303)
 
     @router.post("/secrets/rules")
-    async def update_rules(rules: str = Form("", max_length=10_000)):
+    async def update_rules(
+        request: Request, rules: str = Form("", max_length=10_000)
+    ):
         """Validate and save secret detection rules.
 
+        :param request: Administrator request.
         :param rules: Text containing regular expressions.
         :returns: Redirect to the secrets page.
         :raises HTTPException: Cannot compile rules.
@@ -201,6 +212,9 @@ def admin_router(session, generate_api_key):
         except ValueError as exc:
             raise HTTPException(400, str(exc)) from None
         await secrets_dao.save_secret_rules(rules)
+        request.app.state.audit_logger.log_audit_event(
+            "admin", "rules_updated", "/admin/secrets"
+        )
         return RedirectResponse("/admin/secrets", status_code=303)
 
     @router.get("/secrets")
@@ -257,6 +271,7 @@ def admin_router(session, generate_api_key):
                 not name
                 or address.scheme not in ("http", "https")
                 or not address.hostname
+                or address.port == 0
                 or address.username is not None
                 or address.query
                 or address.fragment
