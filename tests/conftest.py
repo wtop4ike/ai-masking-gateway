@@ -1,5 +1,4 @@
 import asyncio
-import os
 
 import pytest
 
@@ -12,13 +11,3 @@ def db_path(tmp_path, monkeypatch):
     monkeypatch.setenv("DB_PATH", str(path))
     asyncio.run(init_db(str(path)))
     return str(path)
-
-
-@pytest.fixture(autouse=True)
-def private_test_files():
-    """Create temporary keys with startup permissions."""
-    previous = os.umask(0o077)
-    try:
-        yield
-    finally:
-        os.umask(previous)
