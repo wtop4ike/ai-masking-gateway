@@ -14,6 +14,15 @@ DEFAULT_RULES = (
     r"(?<![A-Za-z0-9_-])4ke-[A-Za-z0-9_-]{43}(?![A-Za-z0-9_-])"
     "\n"
     r"(?<![A-Za-z0-9_-])sk-[A-Za-z0-9_-]{20,}(?![A-Za-z0-9_-])"
+    "\n"
+    r"(?i)(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)+"
+    "\n"
+    r"(?<!\d)(?:\+7|8)[ -]?\(?\d{3}\)?[ -]?\d{3}[ -]?\d{2}[ -]?\d{2}(?!\d)"
+    "\n"
+    r"(?<!\d)\d{3}-\d{3}-\d{3}[ -]\d{2}(?!\d)"
+    "\n"
+    r"(?i)\b(?:\u043f\u0430\u0440\u043e\u043b\u044c|"
+    r"password|api[_-]?key)\s*[:=]\s*\S+"
 )
 
 
@@ -44,7 +53,7 @@ def compile_secret_rules(rules: str) -> list[regex.Pattern]:
             raise ValueError("Up to 16 rules of up to 500 characters.")
         try:
             patterns.append(regex.compile(line))
-        except regex.error:
+        except (regex.error, OverflowError, RecursionError):
             raise ValueError(
                 f"Invalid regular expression on line {line_no}."
             ) from None
@@ -109,7 +118,7 @@ def split_pending(text: str, originals: dict[str, str]) -> tuple[str, str]:
 async def redact_messages(
     messages: list[dict], user: str | None = None
 ) -> tuple[list[dict], dict[str, str]]:
-    """Replace detected API keys with stable aliases.
+    """Replace matches with stable aliases.
 
     :param messages: Text message history.
     :param user: Client ID for statistics.

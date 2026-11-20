@@ -60,6 +60,7 @@ async def lifespan(app: FastAPI):
     finally:
         if logger is not None:
             logger.close()
+            app.state.audit_logger = None
 
 
 app = FastAPI(lifespan=asynccontextmanager(lifespan))
@@ -119,6 +120,21 @@ async def api_error(request: Request, exc: HTTPException):
         status_code=exc.status_code,
         headers=exc.headers,
     )
+
+
+@app.exception_handler(SQLiteError)
+@app.exception_handler(OSError)
+async def storage_error(request: Request, exc: Exception):
+    """Report an unavailable database or file.
+
+    :param request: Incoming request.
+    :param exc: Storage error.
+    :returns: Response 503.
+    """
+    request.app.state.audit_logger.system_logger.error(
+        "storage_error %s", type(exc).__name__
+    )
+    return await api_error(request, HTTPException(503, "Storage unavailable"))
 
 
 class Message(BaseModel):
@@ -271,6 +287,8 @@ async def chat_completions(request: Request, auth=Depends(active_key)):
     if chat.stream_options is not None and not chat.stream:
         raise HTTPException(400, "stream_options requires streaming")
     token, key = auth
+    logger = request.app.state.audit_logger
+    actor = sha256(token.encode()).hexdigest()
     if chat.model not in key["models_allow"]:
         raise HTTPException(403, "Model is not allowed for this key")
     limit = key["tokens_limits"]
@@ -303,7 +321,7 @@ async def chat_completions(request: Request, auth=Depends(active_key)):
         upstream_key,
         upstream_model,
         [message.model_dump() for message in chat.messages],
-        user=sha256(token.encode()).hexdigest(),
+        user=actor,
         stream=chat.stream,
         options=options,
         metadata=metadata,
@@ -316,27 +334,32 @@ async def chat_completions(request: Request, auth=Depends(active_key)):
         """
         usage = metadata.get("usage")
         if usage is not None:
-            await keys_dao.add_tokens_used(token, usage["total_tokens"])
+            total = usage.get("total_tokens")
+            if (
+                type(total) is not int
+                or not 0 <= total < 2**63 - key["tokens_used"]
+            ):
+                raise HTTPException(502, "Invalid upstream usage")
+            await keys_dao.add_tokens_used(token, total)
+        logger.log_audit_event(actor, "chat_completed", chat.model)
         return usage
 
     try:
         first = await anext(response, None)
+        if not chat.stream:
+            await response.aclose()
+        if first is None and not metadata.get("finish_reason"):
+            raise ValueError("Empty provider response")
     except TimeoutError:
-        raise HTTPException(504, "Upstream timed out") from None
+        logger.system_logger.warning("chat_timeout")
+        raise HTTPException(504, "Request timed out") from None
+    except (SQLiteError, OSError):
+        raise
     except Exception as exc:
-        print(
-            "Upstream failure:",
-            type(exc).__name__,
-            "status:",
-            getattr(exc, "status_code", None),
-            "cause:",
-            type(exc.__cause__).__name__ if exc.__cause__ else None,
-            flush=True,
-        )
+        logger.system_logger.error("chat_failed %s", type(exc).__name__)
         raise HTTPException(502, "Upstream request failed") from None
 
     if not chat.stream:
-        await response.aclose()
         usage = await record_usage()
         result = {
             **base,
@@ -395,7 +418,8 @@ async def chat_completions(request: Request, auth=Depends(active_key)):
                 and usage
             ):
                 yield sse({**chunk_base, "choices": [], "usage": usage})
-        except Exception:
+        except Exception as exc:
+            logger.system_logger.error("stream_failed %s", type(exc).__name__)
             yield sse({"error": {"message": "Upstream stream failed"}})
             return
         yield "data: [DONE]\n\n"

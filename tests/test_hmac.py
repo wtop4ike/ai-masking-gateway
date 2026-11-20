@@ -91,3 +91,22 @@ def test_verify_chain_directly(tmp_path):
     path.write_text(json.dumps(record), encoding="utf-8")
     with pytest.raises(ValueError, match="Line 1:"):
         manager.verify_chain()
+
+
+def test_audit_logger_rejects_truncated_tail(tmp_path):
+    """Test startup with a full log and rejection after truncation."""
+    from src.audit.logger import AuditLogger
+
+    key = tmp_path / "master.key"
+    key.write_bytes(b"k" * 32)
+    logger = AuditLogger(key, tmp_path / "logs")
+    journal = logger.get_audit_log_path()
+    logger.log_audit_event("client", "first", "/")
+    logger.log_audit_event("client", "second", "/")
+    logger.close()
+    AuditLogger(key, tmp_path / "logs").close()
+
+    first_line = journal.read_text(encoding="utf-8").splitlines()[0]
+    journal.write_text(first_line + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="checkpoint"):
+        AuditLogger(key, tmp_path / "logs")
