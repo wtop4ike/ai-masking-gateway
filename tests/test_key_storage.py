@@ -163,3 +163,25 @@ def test_duplicate_key_preserves_settings(db_path):
         assert await keys_dao.get_models_allow("duplicate") == ["first"]
 
     asyncio.run(check())
+
+
+def test_missing_key_has_no_secrets(db_path):
+    assert asyncio.run(keys_dao.get_secret_used("missing")) == []
+
+
+def test_missing_key_has_no_allowed_models(db_path):
+    assert asyncio.run(keys_dao.get_models_allow("missing")) == []
+
+
+def test_adding_usage_for_missing_key_leaves_storage_unchanged(db_path):
+    async def check():
+        await keys_dao.create_key("existing")
+        previous = await keys_dao.get_active_key("existing")
+        assert previous is not None
+
+        await keys_dao.add_tokens_used("missing", 5)
+
+        assert await keys_dao.get_active_key("missing") is None
+        assert await keys_dao.get_active_key("existing") == previous
+
+    asyncio.run(check())
