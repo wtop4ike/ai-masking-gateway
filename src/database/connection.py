@@ -9,7 +9,6 @@ import aiosqlite
 from src.config import get_config
 from .gateways import init_gateways
 from .key_storage import prepare_keys
-from .settings_crypto import seal
 
 
 async def init_db(db_path: str | None = None) -> None:
@@ -46,17 +45,9 @@ async def init_db(db_path: str | None = None) -> None:
             """
             CREATE TABLE IF NOT EXISTS secret_rules (
                 id INTEGER PRIMARY KEY CHECK (id = 1),
-                patterns BLOB NOT NULL
+                patterns TEXT NOT NULL
             )
         """
         )
-        for rule_id, patterns in await db.execute_fetchall(
-            "SELECT id, patterns FROM secret_rules "
-            "WHERE typeof(patterns)='text'"
-        ):
-            await db.execute(
-                "UPDATE secret_rules SET patterns=? WHERE id=?",
-                (seal(patterns, "secret_rules"), rule_id),
-            )
         await init_gateways(db)
         await db.commit()

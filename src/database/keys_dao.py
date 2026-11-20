@@ -79,11 +79,7 @@ async def get_models_allow(key: str) -> list[str]:
     r = await _run(
         "SELECT models_allow FROM keys WHERE key_id=?", (fingerprint(key),)
     )
-<<<<<<< Updated upstream
-    return json.loads(r[0][0]) if r else []
-=======
     return _read_list(r[0][0]) if r else []
->>>>>>> Stashed changes
 
 
 async def set_models_allow(key: str, models: list[str]) -> None:
@@ -108,11 +104,7 @@ async def get_secret_used(key: str) -> list[str]:
     r = await _run(
         "SELECT secret_used FROM keys WHERE key_id=?", (fingerprint(key),)
     )
-<<<<<<< Updated upstream
-    return json.loads(r[0][0]) if r else []
-=======
     return _read_list(r[0][0]) if r else []
->>>>>>> Stashed changes
 
 
 async def set_secret_used(key: str, secrets: list[str]) -> None:
