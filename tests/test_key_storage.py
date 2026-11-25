@@ -198,3 +198,10 @@ def test_existing_key_returns_configured_secrets(db_path):
         assert await keys_dao.get_secret_used("client") == ["s1"]
 
     asyncio.run(check())
+
+
+def test_read_list():
+    assert keys_dao._read_list('["demo"]') == ["demo"]
+    for invalid in ("broken", "{}", "[1]"):
+        with pytest.raises(sqlite3.DatabaseError):
+            keys_dao._read_list(invalid)
