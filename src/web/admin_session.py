@@ -7,10 +7,16 @@ import jwt
 
 
 class Session:
-    """Sign and verify JWT for the administrator session."""
+    """Sign and verify JWT for the administrator session.
+
+    :ivar _key: Random signing key JWT for the current instance.
+    """
 
     def __init__(self) -> None:
-        """Create a random signing key for this instance."""
+        """Create a random signing key for this instance.
+
+        :returns: ``None``.
+        """
         self._key = secrets.token_bytes(32)
 
     def sign(self) -> str:

@@ -7,13 +7,21 @@ from pathlib import Path
 
 
 class HMACChainManager:
-    """Track the HMAC chain state and sign events."""
+    """Track the HMAC chain state and sign events.
+
+    :ivar master_key: Secret key for computing HMAC-SHA256.
+    :ivar log_file: Path to the audit log in JSON Lines.
+    :ivar last_hmac: Last signature or initial marker
+        ``genesis``, if the log is empty or missing.
+    """
 
     def __init__(self, master_key: bytes, log_file: Path):
         """Verify the log and load the last signature.
 
         :param master_key: Secret HMAC key in bytes.
         :param log_file: Path to the audit log in JSON Lines.
+        :returns: ``None``.
+        :raises OSError: Cannot read the existing log.
         :raises ValueError: Log integrity check failed.
         """
         self.master_key = master_key
@@ -42,9 +50,7 @@ class HMACChainManager:
                         raise ValueError("expected an object JSON")
 
                     if record.get("prev_hmac") != previous:
-                        raise ValueError(
-                            "invalid reference to previous entry"
-                        )
+                        raise ValueError("invalid reference to previous entry")
 
                     signature = record.pop("hmac", None)
                     if (
