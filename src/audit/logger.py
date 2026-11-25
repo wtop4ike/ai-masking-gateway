@@ -21,6 +21,10 @@ class AuditLogger:
     :ivar system_logger: Application lifecycle logger.
     :ivar master_key_path: Master key path.
     :ivar log_dir: Log directory.
+    :ivar _audit_lock: Lock to sign and write events in order.
+    :ivar _audit_path: Action log path.
+    :ivar _security_path: Incident log path.
+    :ivar _system_path: System log path.
     """
 
     def __init__(
@@ -39,6 +43,9 @@ class AuditLogger:
         :param audit_path: Audit log path.
         :param security_path: Incident log path.
         :param system_path: System log path.
+        :returns: ``None``.
+        :raises OSError: Cannot read key or open logs.
+        :raises ValueError: Invalid key length or broken chain HMAC.
         """
         self._audit_lock = Lock()
         self.master_key_path = Path(master_key_path)
@@ -137,6 +144,7 @@ class AuditLogger:
         :param threat_type: Threat type.
         :param source_ip: Source IP address.
         :param details: Event description.
+        :returns: ``None``.
         """
         record = {
             "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -163,7 +171,10 @@ class AuditLogger:
         return self._audit_path
 
     def close(self) -> None:
-        """Release file handlers after shutdown."""
+        """Release file handlers after shutdown.
+
+        :returns: ``None``.
+        """
         for logger in (
             self.audit_logger,
             self.security_logger,
