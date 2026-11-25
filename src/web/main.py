@@ -30,9 +30,11 @@ from .admin_session import Session
 
 
 async def lifespan(app: FastAPI):
-    """Open the database and logs for the application lifetime.
+    """Initialize the database and manage application logs.
 
     :param app: Instance of FastAPI to store the logger.
+    :returns: Asynchronous generator yielding ``None`` after startup
+        and closing logs at shutdown.
     :raises ConfigError: Required setting missing.
     :raises OSError: Key file or log directory unavailable.
     :raises SQLiteError: Database failed to open or initialize.
@@ -176,8 +178,8 @@ class ChatRequest(BaseModel):
     :ivar stream_options: Additional stream options.
     :ivar temperature: Sampling temperature from 0 to 2.
     :ivar top_p: Token selection threshold from 0 to 1, excluding 0.
-    :ivar max_completion_tokens: Response token limit from 0 to 4096.
-    :ivar max_tokens: Legacy alternative limit from 0 to 4096.
+    :ivar max_completion_tokens: Response token limit from 1 to 4096.
+    :ivar max_tokens: Legacy alternative limit from 1 to 4096.
     :ivar n: Number of completions. Supported 1.
     :ivar user: Optional user label up to 256 characters.
     """
