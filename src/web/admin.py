@@ -45,7 +45,10 @@ def admin_router(session, generate_api_key):
 
         :returns: HTML login page.
         """
-        return FileResponse(templates_dir / "login.html")
+        path = templates_dir / "login.html"
+        if not path.is_file():
+            raise HTTPException(503, "Admin page unavailable")
+        return FileResponse(path)
 
     @public.post("/")
     def login(request: Request, login: str = Form(), password: str = Form()):

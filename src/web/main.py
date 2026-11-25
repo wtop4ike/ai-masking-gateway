@@ -17,6 +17,7 @@ from fastapi.exception_handlers import http_exception_handler
 from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.staticfiles import StaticFiles
+from jinja2 import TemplateError
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from ..ai import generate_response
@@ -122,6 +123,7 @@ async def api_error(request: Request, exc: HTTPException):
     )
 
 
+@app.exception_handler(TemplateError)
 @app.exception_handler(SQLiteError)
 @app.exception_handler(OSError)
 async def storage_error(request: Request, exc: Exception):
@@ -131,9 +133,13 @@ async def storage_error(request: Request, exc: Exception):
     :param exc: Storage error.
     :returns: Response 503.
     """
-    request.app.state.audit_logger.system_logger.error(
-        "storage_error %s", type(exc).__name__
-    )
+    logger = getattr(request.app.state, "audit_logger", None)
+    if logger:
+        logger.system_logger.error("storage_error %s", type(exc).__name__)
+    if isinstance(exc, TemplateError):
+        return await api_error(
+            request, HTTPException(503, "Admin page unavailable")
+        )
     return await api_error(request, HTTPException(503, "Storage unavailable"))
 
 
