@@ -11,7 +11,11 @@ from src.config import get_required_env
 
 
 def _cipher() -> AESGCM:
-    """Create a provider key cipher using a separately derived key."""
+    """Derive a separate encryption key from the master key.
+
+    :returns: Instance of AESGCM for API key encryption and decryption.
+    :raises OSError: Cannot read the master key file.
+    """
     master = Path(get_required_env("MASTER_KEY_PATH")).read_bytes()
     return AESGCM(
         hmac.digest(master, b"gateway-provider-credentials-v1", "sha256")
@@ -22,6 +26,7 @@ async def init_gateways(db: aiosqlite.Connection) -> None:
     """Create tables in the initialization transaction.
 
     :param db: Open SQLite connection.
+    :returns: ``None``. The caller completes the transaction.
     """
     await db.execute(
         """
@@ -54,7 +59,8 @@ async def save_gateway(
     :param api_key: New key or an empty string to keep the current key.
     :param enabled: Whether the connection is available for routing.
     :param models: Public names and corresponding provider IDs.
-    :raises ValueError: New connections require a key.
+    :returns: ``None`` after saving the connection and bindings.
+    :raises ValueError: For a new connection or new URL a key is required.
     :raises aiosqlite.IntegrityError: Public name already in use.
 
     When changing the URL resubmit the API key.
