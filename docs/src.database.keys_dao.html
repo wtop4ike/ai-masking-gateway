@@ -1,0 +1,590 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+          "DTD/xhtml1-strict.dtd">
+<html>
+  
+
+  <head>
+    
+    <title>src.database.keys_dao</title>
+    <meta name="generator" content="pydoctor 25.10.1"> 
+        
+    </meta>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1 maximum-scale=1" />
+    <link rel="stylesheet" type="text/css" href="bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="apidocs.css" />
+    <link rel="stylesheet" type="text/css" href="extra.css" />
+    
+</head>
+
+  <body>
+
+    
+
+    <nav class="navbar navbar-default mainnavbar">
+      
+  
+  <div class="container-fluid">
+
+
+    <div class="navbar-header">
+      
+      <div class="navlinks">
+        <span class="navbar-brand">
+          src <a href="index.html">API Documentation</a>
+        </span>
+
+        <a href="moduleIndex.html">
+          Modules
+        </a>
+
+        <a href="classIndex.html">
+          Classes
+        </a>
+
+        <a href="nameIndex.html">
+          Names
+        </a>
+
+        <div id="search-box-container">
+          <div class="input-group">
+            <input id="search-box" type="search" name="search-query" placeholder="Search..." aria-label="Search" minlength="2" class="form-control" autocomplete="off" />
+            
+            <span class="input-group-btn">
+              <a style="display: none;" class="btn btn-default" id="search-clear-button" title="Clear" onclick="clearSearch()"><img src="fonts/x-circle.svg" alt="Clear" /></a>
+              <a class="btn btn-default" id="apidocs-help-button" title="Help" href="apidocs-help.html"><img src="fonts/info.svg" alt="Help" /></a>
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="search-results-container" style="display: none;">
+        
+        <div id="search-buttons">
+          <span class="label label-default" id="search-docstrings-button">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="toggle-search-in-docstrings-checkbox" value="false" onclick="toggleSearchInDocstrings()">
+              search in docstrings
+            </input>
+          </label>
+          </span>
+          
+        </div>
+        
+        <noscript>
+            <h1>Cannot search: JavaScript is not supported/enabled in your browser.</h1>
+        </noscript>
+
+        <div id="search-status"> </div>
+
+        <div class="warning" id="search-warn-box" style="display: none;">
+          <p class="rst-last"><span id="search-warn"></span></p>
+        </div>
+
+        <table id="search-results">
+          <!-- Filled dynamically by JS -->
+        </table>
+        
+        <div style="margin-top: 10px;">
+          <p>For more information on the search, visit the <a href="apidocs-help.html#rst-search">help page</a>.</p>
+        </div>
+      </div>
+
+    </div>
+
+
+  </div>
+</nav>
+    
+    <div class="container-fluid">
+
+      <!-- Side navigation -->
+      <div class="sidebarcontainer" style="display: none;">
+        
+        <div class="sidebar"><nav class="sidebar">
+  
+
+  <div>
+
+      <div class="thingTitle">
+        <span>Module</span>
+        <code class="thisobject"><a href="src.database.keys_dao.html" class="internal-link" title="This module">keys<wbr></wbr>_dao</a></code> 
+      </div>
+      
+      <div>
+        
+
+        
+         
+
+        
+        
+
+        <div class="childrenKindTitle">Functions</div>
+        <ul>
+    
+    <li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#add_tokens_used" class="internal-link" title="src.database.keys_dao.add_tokens_used">add<wbr></wbr>_tokens<wbr></wbr>_used</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#get_active_key" class="internal-link" title="src.database.keys_dao.get_active_key">get<wbr></wbr>_active<wbr></wbr>_key</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#revoke_key_by_id" class="internal-link" title="src.database.keys_dao.revoke_key_by_id">revoke<wbr></wbr>_key<wbr></wbr>_by<wbr></wbr>_id</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#update_key" class="internal-link" title="src.database.keys_dao.update_key">update<wbr></wbr>_key</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#update_key_by_id" class="internal-link" title="src.database.keys_dao.update_key_by_id">update<wbr></wbr>_key<wbr></wbr>_by<wbr></wbr>_id</a></code>
+            </div>
+        
+
+    </li><li class="private">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#_read_list" class="internal-link" title="src.database.keys_dao._read_list">_read<wbr></wbr>_list</a></code>
+            </div>
+        
+
+    </li><li class="private">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#_run" class="internal-link" title="src.database.keys_dao._run">_run</a></code>
+            </div>
+        
+
+    </li>
+</ul> 
+
+        
+         
+
+        
+         
+
+        
+         
+        
+      </div>
+  </div><div>
+
+      <div class="thingTitle">
+        <span>Package</span>
+        <code><a href="src.database.html" class="internal-link" title="The parent of this module">database</a></code> 
+      </div>
+      
+      <div>
+        
+
+        <div class="childrenKindTitle">Modules</div>
+        <ul>
+    
+    <li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="src.database.connection.html" class="internal-link" title="src.database.connection">connection</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="src.database.gateways.html" class="internal-link" title="src.database.gateways">gateways</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="src.database.init.html" class="internal-link" title="src.database.init">init</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="src.database.key_storage.html" class="internal-link" title="src.database.key_storage">key<wbr></wbr>_storage</a></code>
+            </div>
+        
+
+    </li><li class=" thisobject">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="src.database.keys_dao.html" class="internal-link" title="src.database.keys_dao">keys<wbr></wbr>_dao</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="src.database.secrets_dao.html" class="internal-link" title="src.database.secrets_dao">secrets<wbr></wbr>_dao</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="src.database.tokens.html" class="internal-link" title="src.database.tokens">tokens</a></code>
+            </div>
+        
+
+    </li>
+</ul> 
+
+        
+        
+
+        
+         
+
+        
+         
+
+        
+         
+
+        
+         
+        
+      </div>
+  </div>
+
+</nav>
+        </div>
+        <div id="collapse-sidebar">
+          <a class="btn btn-link" onclick="toggleSideBarCollapse()" title="Toggle Sidebar Collapse">
+          </a>
+        </div> 
+        <script src="sidebartoggle.js" type="text/javascript"></script>
+       
+      </div>
+
+      <main class="">
+        
+
+        
+
+        <div class="page-header">
+          <h1 class="module"><code><code><a href="index.html" class="internal-link">src</a></code><wbr></wbr>.<code><a href="src.database.html" class="internal-link" title="src.database">database</a></code><wbr></wbr>.<code><a href="src.database.keys_dao.html" class="internal-link" title="src.database.keys_dao">keys_dao</a></code></code></h1>
+          <div id="show-private">
+            <button class="btn btn-link" onclick="togglePrivate()">Toggle Private API</button>
+          </div>
+        </div>
+
+        <div class="categoryHeader">
+          module documentation
+        </div>
+
+        <div class="extrasDocstring">
+          
+        </div>
+
+        <div class="moduleDocstring">
+          <div><p>DAO for table keys.</p></div>
+        </div>
+
+        <div id="split-tables">
+          <table class="children sortable" id="id15">
+  
+  
+  <tr class="function">
+    
+    <td>Async Function</td>
+    <td><code><a href="#add_tokens_used" class="internal-link" title="src.database.keys_dao.add_tokens_used">add<wbr></wbr>_tokens<wbr></wbr>_used</a></code></td>
+    <td>Increment token usage directly in SQLite.</td>
+  </tr><tr class="function">
+    
+    <td>Async Function</td>
+    <td><code><a href="#get_active_key" class="internal-link" title="src.database.keys_dao.get_active_key">get<wbr></wbr>_active<wbr></wbr>_key</a></code></td>
+    <td>Read active key settings for authorization.</td>
+  </tr><tr class="function">
+    
+    <td>Async Function</td>
+    <td><code><a href="#revoke_key_by_id" class="internal-link" title="src.database.keys_dao.revoke_key_by_id">revoke<wbr></wbr>_key<wbr></wbr>_by<wbr></wbr>_id</a></code></td>
+    <td>Revoke a key from the dashboard.</td>
+  </tr><tr class="function">
+    
+    <td>Async Function</td>
+    <td><code><a href="#update_key" class="internal-link" title="src.database.keys_dao.update_key">update<wbr></wbr>_key</a></code></td>
+    <td>Save key settings in one query.</td>
+  </tr><tr class="function">
+    
+    <td>Async Function</td>
+    <td><code><a href="#update_key_by_id" class="internal-link" title="src.database.keys_dao.update_key_by_id">update<wbr></wbr>_key<wbr></wbr>_by<wbr></wbr>_id</a></code></td>
+    <td>Save key settings by administrative ID.</td>
+  </tr><tr class="function private">
+    
+    <td>Function</td>
+    <td><code><a href="#_read_list" class="internal-link" title="src.database.keys_dao._read_list">_read<wbr></wbr>_list</a></code></td>
+    <td>Read a list of strings from SQLite.</td>
+  </tr><tr class="function private">
+    
+    <td>Async Function</td>
+    <td><code><a href="#_run" class="internal-link" title="src.database.keys_dao._run">_run</a></code></td>
+    <td>Execute a SQL query and commit changes.</td>
+  </tr>
+</table>
+          
+
+            
+        </div>
+
+        <div id="child-list">
+          <div class="basefunction">
+  
+  
+  <a name="src.database.keys_dao.add_tokens_used">
+    
+  </a>
+  <a name="add_tokens_used">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">async&#160;def</span>&#160;<span class="py-defname">add_tokens_used</span><span class="function-signature">(<span class="rst-sig-param">key: <code>str</code>, </span><span class="rst-sig-param">tokens: <code>int</code></span>):</span>
+    
+    <a class="headerLink" href="#add_tokens_used" title="src.database.keys_dao.add_tokens_used">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Increment token usage directly in SQLite.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">key:</span><code>str</code></td><td class="fieldArgDesc">Client key.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">tokens:</span><code>int</code></td><td class="fieldArgDesc">Usage reported by the provider.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">None.</td></tr></table></div>
+  </div>
+</div><div class="basefunction">
+  
+  
+  <a name="src.database.keys_dao.get_active_key">
+    
+  </a>
+  <a name="get_active_key">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">async&#160;def</span>&#160;<span class="py-defname">get_active_key</span><span class="function-signature">(<span class="rst-sig-param">key: <code>str</code></span>) -&gt; <code>dict[<wbr></wbr>str, <wbr></wbr>Any] | None</code>:</span>
+    
+    <a class="headerLink" href="#get_active_key" title="src.database.keys_dao.get_active_key">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Read active key settings for authorization.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">key:</span><code>str</code></td><td class="fieldArgDesc">Client key from the header Authorization.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td class="fieldArgContainer"><code>dict[<wbr></wbr>str, <wbr></wbr>Any] | None</code></td><td class="fieldArgDesc">Quota, usage and models or <tt class="rst-docutils rst-literal">None</tt>.</td></tr></table></div>
+  </div>
+</div><div class="basefunction">
+  
+  
+  <a name="src.database.keys_dao.revoke_key_by_id">
+    
+  </a>
+  <a name="revoke_key_by_id">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">async&#160;def</span>&#160;<span class="py-defname">revoke_key_by_id</span><span class="function-signature">(<span class="rst-sig-param">key_id: <code>str</code></span>):</span>
+    
+    <a class="headerLink" href="#revoke_key_by_id" title="src.database.keys_dao.revoke_key_by_id">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Revoke a key from the dashboard.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">key<wbr></wbr>_id:</span><code>str</code></td><td class="fieldArgDesc">Public key fingerprint.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">None.</td></tr></table></div>
+  </div>
+</div><div class="basefunction">
+  
+  
+  <a name="src.database.keys_dao.update_key">
+    
+  </a>
+  <a name="update_key">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">async&#160;def</span>&#160;<span class="py-defname">update_key</span><span class="function-signature">(<span class="rst-sig-param">key: <code>str</code>, </span><span class="rst-sig-param">limit: <code>int</code>, </span><span class="rst-sig-param">models: <code>list[<wbr></wbr>str]</code>, </span><span class="rst-sig-param">secrets: <code>list[<wbr></wbr>str]</code></span>):</span>
+    
+    <a class="headerLink" href="#update_key" title="src.database.keys_dao.update_key">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Save key settings in one query.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">key:</span><code>str</code></td><td class="fieldArgDesc">Client key.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">limit:</span><code>int</code></td><td class="fieldArgDesc">Total quota. <tt class="rst-docutils rst-literal"><span class="pre">-1</span></tt> means unlimited.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">models:</span><code>list[<wbr></wbr>str]</code></td><td class="fieldArgDesc">Allowed models.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">secrets:</span><code>list[<wbr></wbr>str]</code></td><td class="fieldArgDesc">Linked secret IDs.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">None.</td></tr></table></div>
+  </div>
+</div><div class="basefunction">
+  
+  
+  <a name="src.database.keys_dao.update_key_by_id">
+    
+  </a>
+  <a name="update_key_by_id">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">async&#160;def</span>&#160;<span class="py-defname">update_key_by_id</span><span class="function-signature">(<span class="rst-sig-param">key_id: <code>str</code>, </span><span class="rst-sig-param">limit: <code>int</code>, </span><span class="rst-sig-param">models: <code>list[<wbr></wbr>str]</code>, </span><span class="rst-sig-param">secrets: <code>list[<wbr></wbr>str]</code></span>):</span>
+    
+    <a class="headerLink" href="#update_key_by_id" title="src.database.keys_dao.update_key_by_id">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Save key settings by administrative ID.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">key<wbr></wbr>_id:</span><code>str</code></td><td class="fieldArgDesc">Key fingerprint from the dashboard.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">limit:</span><code>int</code></td><td class="fieldArgDesc">Token quota or -1 for unlimited access.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">models:</span><code>list[<wbr></wbr>str]</code></td><td class="fieldArgDesc">Allowed model names.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">secrets:</span><code>list[<wbr></wbr>str]</code></td><td class="fieldArgDesc">List of linked secret IDs.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">None.</td></tr></table></div>
+  </div>
+</div><div class="basefunction private">
+  
+  
+  <a name="src.database.keys_dao._read_list">
+    
+  </a>
+  <a name="_read_list">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">_read_list</span><span class="function-signature">(<span class="rst-sig-param">value: <code>str</code></span>) -&gt; <code>list[<wbr></wbr>str]</code>:</span>
+    
+    <a class="headerLink" href="#_read_list" title="src.database.keys_dao._read_list">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Read a list of strings from SQLite.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">value:</span><code>str</code></td><td class="fieldArgDesc">JSON in key settings.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td class="fieldArgContainer"><code>list[<wbr></wbr>str]</code></td><td class="fieldArgDesc">Validated list of strings.</td></tr></table></div>
+  </div>
+</div><div class="basefunction private">
+  
+  
+  <a name="src.database.keys_dao._run">
+    
+  </a>
+  <a name="_run">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">async&#160;def</span>&#160;<span class="py-defname">_run</span><span class="function-signature">(<span class="rst-sig-param">sql: <code>str</code>, </span><span class="rst-sig-param">params: <code>tuple</code> = ()</span>) -&gt; <code>list[<wbr></wbr>aiosqlite.Row]</code>:</span>
+    
+    <a class="headerLink" href="#_run" title="src.database.keys_dao._run">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Execute a SQL query and commit changes.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">sql:</span><code>str</code></td><td class="fieldArgDesc">SQL query with placeholders.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">params:</span><code>tuple</code></td><td class="fieldArgDesc">Parameter values.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td class="fieldArgContainer"><code>list[<wbr></wbr>aiosqlite.Row]</code></td><td class="fieldArgDesc">Result rows or an empty list.</td></tr></table></div>
+  </div>
+</div>
+        </div>
+      
+      </main>
+    </div>
+
+    <footer class="navbar navbar-default">
+
+  
+  <div class="container-fluid">
+    <a href="index.html">API Documentation</a> for src,
+  generated by <a href="https://github.com/twisted/pydoctor/">pydoctor</a>
+    25.10.1 at 2026-12-18 21:49:16.
+  </div>
+
+  <!-- Search related scripts needs to be loaded at the end of HTML 
+    parsing not to introduce overhead and display HTML data asap -->
+  <script src="ajax.js" type="text/javascript"></script>
+  <script src="searchlib.js" type="text/javascript"></script>
+  <script src="search.js" type="text/javascript"></script>
+
+</footer>
+  
+    <script src="pydoctor.js" type="text/javascript"></script>
+
+  </body>
+</html>

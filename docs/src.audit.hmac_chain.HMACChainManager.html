@@ -1,0 +1,535 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+          "DTD/xhtml1-strict.dtd">
+<html>
+  
+
+  <head>
+    
+    <title>src.audit.hmac_chain.HMACChainManager</title>
+    <meta name="generator" content="pydoctor 25.10.1"> 
+        
+    </meta>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1 maximum-scale=1" />
+    <link rel="stylesheet" type="text/css" href="bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="apidocs.css" />
+    <link rel="stylesheet" type="text/css" href="extra.css" />
+    
+</head>
+
+  <body>
+
+    
+
+    <nav class="navbar navbar-default mainnavbar">
+      
+  
+  <div class="container-fluid">
+
+
+    <div class="navbar-header">
+      
+      <div class="navlinks">
+        <span class="navbar-brand">
+          src <a href="index.html">API Documentation</a>
+        </span>
+
+        <a href="moduleIndex.html">
+          Modules
+        </a>
+
+        <a href="classIndex.html">
+          Classes
+        </a>
+
+        <a href="nameIndex.html">
+          Names
+        </a>
+
+        <div id="search-box-container">
+          <div class="input-group">
+            <input id="search-box" type="search" name="search-query" placeholder="Search..." aria-label="Search" minlength="2" class="form-control" autocomplete="off" />
+            
+            <span class="input-group-btn">
+              <a style="display: none;" class="btn btn-default" id="search-clear-button" title="Clear" onclick="clearSearch()"><img src="fonts/x-circle.svg" alt="Clear" /></a>
+              <a class="btn btn-default" id="apidocs-help-button" title="Help" href="apidocs-help.html"><img src="fonts/info.svg" alt="Help" /></a>
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="search-results-container" style="display: none;">
+        
+        <div id="search-buttons">
+          <span class="label label-default" id="search-docstrings-button">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="toggle-search-in-docstrings-checkbox" value="false" onclick="toggleSearchInDocstrings()">
+              search in docstrings
+            </input>
+          </label>
+          </span>
+          
+        </div>
+        
+        <noscript>
+            <h1>Cannot search: JavaScript is not supported/enabled in your browser.</h1>
+        </noscript>
+
+        <div id="search-status"> </div>
+
+        <div class="warning" id="search-warn-box" style="display: none;">
+          <p class="rst-last"><span id="search-warn"></span></p>
+        </div>
+
+        <table id="search-results">
+          <!-- Filled dynamically by JS -->
+        </table>
+        
+        <div style="margin-top: 10px;">
+          <p>For more information on the search, visit the <a href="apidocs-help.html#rst-search">help page</a>.</p>
+        </div>
+      </div>
+
+    </div>
+
+
+  </div>
+</nav>
+    
+    <div class="container-fluid">
+
+      <!-- Side navigation -->
+      <div class="sidebarcontainer" style="display: none;">
+        
+        <div class="sidebar"><nav class="sidebar">
+  
+
+  <div>
+
+      <div class="thingTitle">
+        <span>Class</span>
+        <code class="thisobject"><a href="src.audit.hmac_chain.HMACChainManager.html" class="internal-link" title="This class"><wbr></wbr>HMACChain<wbr></wbr>Manager</a></code> 
+      </div>
+      
+      <div>
+        
+
+        
+         
+
+        
+        
+
+        <div class="childrenKindTitle">Methods</div>
+        <ul>
+    
+    <li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#__init__" class="internal-link" title="src.audit.hmac_chain.HMACChainManager.__init__">__init__</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#sign" class="internal-link" title="src.audit.hmac_chain.HMACChainManager.sign">sign</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#verify_chain" class="internal-link" title="src.audit.hmac_chain.HMACChainManager.verify_chain">verify<wbr></wbr>_chain</a></code>
+            </div>
+        
+
+    </li><li class="private">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#_digest" class="internal-link" title="src.audit.hmac_chain.HMACChainManager._digest">_digest</a></code>
+            </div>
+        
+
+    </li>
+</ul> 
+
+        
+         
+
+        <div class="childrenKindTitle">Attributes</div>
+        <ul>
+    
+    <li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#last_hmac" class="internal-link" title="src.audit.hmac_chain.HMACChainManager.last_hmac">last<wbr></wbr>_hmac</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#log_file" class="internal-link" title="src.audit.hmac_chain.HMACChainManager.log_file">log<wbr></wbr>_file</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#master_key" class="internal-link" title="src.audit.hmac_chain.HMACChainManager.master_key">master<wbr></wbr>_key</a></code>
+            </div>
+        
+
+    </li>
+</ul> 
+
+        
+         
+        
+      </div>
+  </div><div>
+
+      <div class="thingTitle">
+        <span>Module</span>
+        <code><a href="src.audit.hmac_chain.html" class="internal-link" title="The parent of this class">hmac<wbr></wbr>_chain</a></code> 
+      </div>
+      
+      <div>
+        
+
+        
+         
+
+        <div class="childrenKindTitle">Classes</div>
+        <ul>
+    
+    <li class=" thisobject">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="src.audit.hmac_chain.HMACChainManager.html" class="internal-link" title="src.audit.hmac_chain.HMACChainManager"><wbr></wbr>HMACChain<wbr></wbr>Manager</a></code>
+            </div>
+        
+
+    </li>
+</ul>
+
+        
+         
+
+        
+         
+
+        
+         
+
+        
+         
+        
+      </div>
+  </div>
+
+</nav>
+        </div>
+        <div id="collapse-sidebar">
+          <a class="btn btn-link" onclick="toggleSideBarCollapse()" title="Toggle Sidebar Collapse">
+          </a>
+        </div> 
+        <script src="sidebartoggle.js" type="text/javascript"></script>
+       
+      </div>
+
+      <main class="">
+        
+
+        
+
+        <div class="page-header">
+          <h1 class="class"><code><code><a href="index.html" class="internal-link">src</a></code><wbr></wbr>.<code><a href="src.audit.html" class="internal-link" title="src.audit">audit</a></code><wbr></wbr>.<code><a href="src.audit.hmac_chain.html" class="internal-link" title="src.audit.hmac_chain">hmac_chain</a></code><wbr></wbr>.<code><a href="src.audit.hmac_chain.HMACChainManager.html" class="internal-link" title="src.audit.hmac_chain.HMACChainManager">HMACChainManager</a></code></code></h1>
+          <div id="show-private">
+            <button class="btn btn-link" onclick="togglePrivate()">Toggle Private API</button>
+          </div>
+        </div>
+
+        <div class="categoryHeader">
+          class documentation
+        </div>
+
+        <div class="extrasDocstring">
+          <p class="class-signature"><code><span class="py-keyword">class</span> <span class="py-defname">HMACChainManager</span>:</code></p><p>Constructor: <code><a href="#__init__" class="internal-link" title="src.audit.hmac_chain.HMACChainManager.__init__">HMACChainManager(master_key, log_file)</a></code></p><p><a href="classIndex.html#src.audit.hmac_chain.HMACChainManager">View In Hierarchy</a></p>
+        </div>
+
+        <div class="moduleDocstring">
+          <div><p>Track the HMAC chain state and sign events.</p></div>
+        </div>
+
+        <div id="split-tables">
+          <table class="children sortable" id="id7">
+  
+  
+  <tr class="method">
+    
+    <td>Method</td>
+    <td><code><a href="#__init__" class="internal-link" title="src.audit.hmac_chain.HMACChainManager.__init__">__init__</a></code></td>
+    <td>Verify the log and load the last signature.</td>
+  </tr><tr class="method">
+    
+    <td>Method</td>
+    <td><code><a href="#sign" class="internal-link" title="src.audit.hmac_chain.HMACChainManager.sign">sign</a></code></td>
+    <td>Sign an event and update the chain state.</td>
+  </tr><tr class="method">
+    
+    <td>Method</td>
+    <td><code><a href="#verify_chain" class="internal-link" title="src.audit.hmac_chain.HMACChainManager.verify_chain">verify<wbr></wbr>_chain</a></code></td>
+    <td>Verify signatures and entry order from the first line.</td>
+  </tr><tr class="instancevariable">
+    
+    <td>Instance Variable</td>
+    <td><code><a href="#last_hmac" class="internal-link" title="src.audit.hmac_chain.HMACChainManager.last_hmac">last<wbr></wbr>_hmac</a></code></td>
+    <td>Last signature or initial marker <tt class="rst-docutils rst-literal">genesis</tt>, if the log is empty or missing.</td>
+  </tr><tr class="instancevariable">
+    
+    <td>Instance Variable</td>
+    <td><code><a href="#log_file" class="internal-link" title="src.audit.hmac_chain.HMACChainManager.log_file">log<wbr></wbr>_file</a></code></td>
+    <td>Path to the audit log in JSON Lines.</td>
+  </tr><tr class="instancevariable">
+    
+    <td>Instance Variable</td>
+    <td><code><a href="#master_key" class="internal-link" title="src.audit.hmac_chain.HMACChainManager.master_key">master<wbr></wbr>_key</a></code></td>
+    <td>Secret key for computing HMAC-SHA256.</td>
+  </tr><tr class="method private">
+    
+    <td>Method</td>
+    <td><code><a href="#_digest" class="internal-link" title="src.audit.hmac_chain.HMACChainManager._digest">_digest</a></code></td>
+    <td>Compute the HMAC-SHA256 of the event.</td>
+  </tr>
+</table>
+          
+
+            
+        </div>
+
+        <div id="child-list">
+          <div class="basemethod">
+  
+  
+  <a name="src.audit.hmac_chain.HMACChainManager.__init__">
+    
+  </a>
+  <a name="__init__">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">__init__</span><span class="function-signature">(<span class="rst-sig-param"><span class="rst-undocumented">self</span>, </span><span class="rst-sig-param">master_key: <code>bytes</code>, </span><span class="rst-sig-param">log_file: <code>Path</code></span>):</span>
+    
+    <a class="headerLink" href="#__init__" title="src.audit.hmac_chain.HMACChainManager.__init__">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Verify the log and load the last signature.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">master<wbr></wbr>_key:</span><code>bytes</code></td><td class="fieldArgDesc">Secret HMAC key in bytes.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">log<wbr></wbr>_file:</span><code>Path</code></td><td class="fieldArgDesc">Path to the audit log in JSON Lines.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2"><tt class="rst-docutils rst-literal">None</tt>.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code>OSError</code></td><td>Cannot read the existing log.</td></tr><tr><td class="fieldArgContainer"><code>ValueError</code></td><td>Log integrity check failed.</td></tr></table></div>
+  </div>
+</div><div class="basemethod">
+  
+  
+  <a name="src.audit.hmac_chain.HMACChainManager.sign">
+    
+  </a>
+  <a name="sign">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">sign</span><span class="function-signature">(<span class="rst-sig-param"><span class="rst-undocumented">self</span>, </span><span class="rst-sig-param">event_data: <code>dict</code></span>) -&gt; <code>dict</code>:</span>
+    
+    <a class="headerLink" href="#sign" title="src.audit.hmac_chain.HMACChainManager.sign">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Sign an event and update the chain state.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">event<wbr></wbr>_data:</span><code>dict</code></td><td class="fieldArgDesc">Mutable event dictionary.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td class="fieldArgContainer"><code>dict</code></td><td class="fieldArgDesc">The same dictionary populated with prev_hmac and hmac.</td></tr></table></div>
+  </div>
+</div><div class="basemethod">
+  
+  
+  <a name="src.audit.hmac_chain.HMACChainManager.verify_chain">
+    
+  </a>
+  <a name="verify_chain">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">verify_chain</span><span class="function-signature">(<span class="rst-sig-param"><span class="rst-undocumented">self</span></span>) -&gt; <code>str</code>:</span>
+    
+    <a class="headerLink" href="#verify_chain" title="src.audit.hmac_chain.HMACChainManager.verify_chain">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Verify signatures and entry order from the first line.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td class="fieldArgContainer"><code>str</code></td><td class="fieldArgDesc">Last verified signature or genesis for an empty
+or missing log.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code>ValueError</code></td><td>Corrupt or out-of-order entry.</td></tr><tr><td class="fieldArgContainer"><code>OSError</code></td><td>Cannot read log.</td></tr></table></div>
+  </div>
+</div><div class="baseinstancevariable">
+  
+  
+  <a name="src.audit.hmac_chain.HMACChainManager.last_hmac">
+    
+  </a>
+  <a name="last_hmac">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">last_hmac</span> =
+    
+    <a class="headerLink" href="#last_hmac" title="src.audit.hmac_chain.HMACChainManager.last_hmac">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p>Last signature or initial marker
+<tt class="rst-docutils rst-literal">genesis</tt>, if the log is empty or missing.</p></div>
+    
+  </div>
+</div><div class="baseinstancevariable">
+  
+  
+  <a name="src.audit.hmac_chain.HMACChainManager.log_file">
+    
+  </a>
+  <a name="log_file">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">log_file</span> =
+    
+    <a class="headerLink" href="#log_file" title="src.audit.hmac_chain.HMACChainManager.log_file">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p>Path to the audit log in JSON Lines.</p></div>
+    
+  </div>
+</div><div class="baseinstancevariable">
+  
+  
+  <a name="src.audit.hmac_chain.HMACChainManager.master_key">
+    
+  </a>
+  <a name="master_key">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">master_key</span> =
+    
+    <a class="headerLink" href="#master_key" title="src.audit.hmac_chain.HMACChainManager.master_key">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p>Secret key for computing HMAC-SHA256.</p></div>
+    
+  </div>
+</div><div class="basemethod private">
+  
+  
+  <a name="src.audit.hmac_chain.HMACChainManager._digest">
+    
+  </a>
+  <a name="_digest">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">_digest</span><span class="function-signature">(<span class="rst-sig-param"><span class="rst-undocumented">self</span>, </span><span class="rst-sig-param">payload: <code>dict</code></span>) -&gt; <code>str</code>:</span>
+    
+    <a class="headerLink" href="#_digest" title="src.audit.hmac_chain.HMACChainManager._digest">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Compute the HMAC-SHA256 of the event.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">payload:</span><code>dict</code></td><td class="fieldArgDesc">Event fields including prev_hmac and excluding hmac.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td class="fieldArgContainer"><code>str</code></td><td class="fieldArgDesc">Hexadecimal signature.</td></tr></table></div>
+  </div>
+</div>
+        </div>
+      
+      </main>
+    </div>
+
+    <footer class="navbar navbar-default">
+
+  
+  <div class="container-fluid">
+    <a href="index.html">API Documentation</a> for src,
+  generated by <a href="https://github.com/twisted/pydoctor/">pydoctor</a>
+    25.10.1 at 2026-12-18 21:49:16.
+  </div>
+
+  <!-- Search related scripts needs to be loaded at the end of HTML 
+    parsing not to introduce overhead and display HTML data asap -->
+  <script src="ajax.js" type="text/javascript"></script>
+  <script src="searchlib.js" type="text/javascript"></script>
+  <script src="search.js" type="text/javascript"></script>
+
+</footer>
+  
+    <script src="pydoctor.js" type="text/javascript"></script>
+
+  </body>
+</html>
