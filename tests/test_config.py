@@ -1,8 +1,10 @@
 """Tests for src/config.py. Run: pytest -q"""
 
+import bcrypt
 import pytest
 
 from src import config as cfg
+from src.hash_password import generate_password_hash
 
 
 def _set_valid(monkeypatch, tmp_path):
@@ -48,3 +50,11 @@ def test_get_config_requires_database_path(monkeypatch, tmp_path):
 
     with pytest.raises(cfg.ConfigError, match="DB_PATH"):
         cfg.get_config()
+
+
+def test_password_hash():
+    hashed = generate_password_hash("test-pass")
+    assert bcrypt.checkpw(b"test-pass", hashed.encode())
+    for invalid in ("", "a" * 73):
+        with pytest.raises(ValueError):
+            generate_password_hash(invalid)
