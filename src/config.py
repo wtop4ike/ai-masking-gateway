@@ -33,7 +33,8 @@ def _fail(msg: str):
     """Raise an exception explaining the configuration error.
 
     :param msg: Error message.
-    :raises ConfigError: Provided error description.
+    :returns: Never returns to the caller.
+    :raises ConfigError: Always, with the supplied message.
     """
     raise ConfigError(msg)
 
