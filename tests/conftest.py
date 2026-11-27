@@ -2,7 +2,7 @@ import asyncio
 
 import pytest
 
-from src.database.init import init_db
+from src.database import init_db
 
 
 @pytest.fixture
