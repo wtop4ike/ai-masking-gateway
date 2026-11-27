@@ -1,0 +1,32 @@
+name: Linux startup
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: ./setup.sh
+      - name: Check gateway health
+        run: |
+          set -euo pipefail
+          ADMIN_PASSWORD_HASH="$(.venv/bin/python -c 'import secrets; from src.hash_password import generate_password_hash; print(generate_password_hash(secrets.token_hex(16)))')"
+          export ADMIN_PASSWORD_HASH
+          ./start.sh &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..30}; do
+            kill -0 "$pid"
+            if curl -fsS --max-time 2 http://127.0.0.1:8000/health; then exit 0; fi
+            sleep 1
+          done
+          exit 1

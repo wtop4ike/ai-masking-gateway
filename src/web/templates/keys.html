@@ -1,0 +1,34 @@
+{% extends "admin.html" %}
+{% block title %}Keys{% endblock %}
+{% block content %}
+<h1>Keys</h1>
+<form method="post"><button>Issue key</button></form>
+{% if issued_key %}<p>Copy the key <code>{{ issued_key }}</code></p>{% endif %}
+{% for key, row in keys.items() %}
+<form method="post" action="/admin/keys/{{ key }}" class="key">
+  <strong>ID {{ key[:12] }}</strong>
+  <span>{{ "Revoked" if row.revoke else "Active" }} · Usage {{ row.tokens_used }}</span>
+  <label>Token limit (−1 — unlimited)
+    <input type="number" name="limit" min="-1" value="{{ row.tokens_limits }}" required>
+  </label>
+  <label>Comma-separated models
+    <input name="models" value="{{ row.models_allow | join(', ') }}">
+  </label>
+  {% if secrets %}
+  <label>Secrets
+    <select name="secret_ids" multiple>
+    {% for secret, item in secrets.items() %}
+      <option value="{{ record_id(secret) }}" {% if secret in row.secret_used %}selected{% endif %}>{{ item.disguise }}</option>
+    {% endfor %}
+    </select>
+  </label>
+  {% endif %}
+  <div>
+    <button name="action" value="save">Save</button>
+    {% if not row.revoke %}<button name="action" value="revoke" formnovalidate>Revoke</button>{% endif %}
+  </div>
+</form>
+{% else %}
+<p>No keys yet.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,895 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+          "DTD/xhtml1-strict.dtd">
+<html>
+  
+
+  <head>
+    
+    <title>src.web.main</title>
+    <meta name="generator" content="pydoctor 25.10.1"> 
+        
+    </meta>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1 maximum-scale=1" />
+    <link rel="stylesheet" type="text/css" href="bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="apidocs.css" />
+    <link rel="stylesheet" type="text/css" href="extra.css" />
+    
+</head>
+
+  <body>
+
+    
+
+    <nav class="navbar navbar-default mainnavbar">
+      
+  
+  <div class="container-fluid">
+
+
+    <div class="navbar-header">
+      
+      <div class="navlinks">
+        <span class="navbar-brand">
+          src <a href="index.html">API Documentation</a>
+        </span>
+
+        <a href="moduleIndex.html">
+          Modules
+        </a>
+
+        <a href="classIndex.html">
+          Classes
+        </a>
+
+        <a href="nameIndex.html">
+          Names
+        </a>
+
+        <div id="search-box-container">
+          <div class="input-group">
+            <input id="search-box" type="search" name="search-query" placeholder="Search..." aria-label="Search" minlength="2" class="form-control" autocomplete="off" />
+            
+            <span class="input-group-btn">
+              <a style="display: none;" class="btn btn-default" id="search-clear-button" title="Clear" onclick="clearSearch()"><img src="fonts/x-circle.svg" alt="Clear" /></a>
+              <a class="btn btn-default" id="apidocs-help-button" title="Help" href="apidocs-help.html"><img src="fonts/info.svg" alt="Help" /></a>
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="search-results-container" style="display: none;">
+        
+        <div id="search-buttons">
+          <span class="label label-default" id="search-docstrings-button">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="toggle-search-in-docstrings-checkbox" value="false" onclick="toggleSearchInDocstrings()">
+              search in docstrings
+            </input>
+          </label>
+          </span>
+          
+        </div>
+        
+        <noscript>
+            <h1>Cannot search: JavaScript is not supported/enabled in your browser.</h1>
+        </noscript>
+
+        <div id="search-status"> </div>
+
+        <div class="warning" id="search-warn-box" style="display: none;">
+          <p class="rst-last"><span id="search-warn"></span></p>
+        </div>
+
+        <table id="search-results">
+          <!-- Filled dynamically by JS -->
+        </table>
+        
+        <div style="margin-top: 10px;">
+          <p>For more information on the search, visit the <a href="apidocs-help.html#rst-search">help page</a>.</p>
+        </div>
+      </div>
+
+    </div>
+
+
+  </div>
+</nav>
+    
+    <div class="container-fluid">
+
+      <!-- Side navigation -->
+      <div class="sidebarcontainer" style="display: none;">
+        
+        <div class="sidebar"><nav class="sidebar">
+  
+
+  <div>
+
+      <div class="thingTitle">
+        <span>Module</span>
+        <code class="thisobject"><a href="src.web.main.html" class="internal-link" title="This module">main</a></code> 
+      </div>
+      
+      <div>
+        
+
+        
+         
+
+        <div class="childrenKindTitle">Classes</div>
+        <ul>
+    
+    <li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="src.web.main.ChatRequest.html" class="internal-link" title="src.web.main.ChatRequest"><wbr></wbr>Chat<wbr></wbr>Request</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="src.web.main.Message.html" class="internal-link" title="src.web.main.Message"><wbr></wbr>Message</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="src.web.main.StreamOptions.html" class="internal-link" title="src.web.main.StreamOptions"><wbr></wbr>Stream<wbr></wbr>Options</a></code>
+            </div>
+        
+
+    </li>
+</ul>
+
+        <div class="childrenKindTitle">Functions</div>
+        <ul>
+    
+    <li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#active_key" class="internal-link" title="src.web.main.active_key">active<wbr></wbr>_key</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#api_error" class="internal-link" title="src.web.main.api_error">api<wbr></wbr>_error</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#chat_completions" class="internal-link" title="src.web.main.chat_completions">chat<wbr></wbr>_completions</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#generate_api_key" class="internal-link" title="src.web.main.generate_api_key">generate<wbr></wbr>_api<wbr></wbr>_key</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#health" class="internal-link" title="src.web.main.health">health</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#lifespan" class="internal-link" title="src.web.main.lifespan">lifespan</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#models" class="internal-link" title="src.web.main.models">models</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#sse" class="internal-link" title="src.web.main.sse">sse</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#storage_error" class="internal-link" title="src.web.main.storage_error">storage<wbr></wbr>_error</a></code>
+            </div>
+        
+
+    </li>
+</ul> 
+
+        
+         
+
+        <div class="childrenKindTitle">Variables</div>
+        <ul>
+    
+    <li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#ADMIN_SESSION" class="internal-link" title="src.web.main.ADMIN_SESSION">ADMIN<wbr></wbr>_SESSION</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#app" class="internal-link" title="src.web.main.app">app</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#bearer" class="internal-link" title="src.web.main.bearer">bearer</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#static_dir" class="internal-link" title="src.web.main.static_dir">static<wbr></wbr>_dir</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#web_dir" class="internal-link" title="src.web.main.web_dir">web<wbr></wbr>_dir</a></code>
+            </div>
+        
+
+    </li>
+</ul> 
+
+        
+         
+        
+      </div>
+  </div><div>
+
+      <div class="thingTitle">
+        <span>Namespace Package</span>
+        <code><a href="src.web.html" class="internal-link" title="The parent of this module">web</a></code> 
+      </div>
+      
+      <div>
+        
+
+        <div class="childrenKindTitle">Modules</div>
+        <ul>
+    
+    <li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="src.web.admin.html" class="internal-link" title="src.web.admin">admin</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="src.web.admin_session.html" class="internal-link" title="src.web.admin_session">admin<wbr></wbr>_session</a></code>
+            </div>
+        
+
+    </li><li class=" thisobject">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="src.web.main.html" class="internal-link" title="src.web.main">main</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="src.web.static.html" class="internal-link" title="src.web.static">static</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="src.web.templates.html" class="internal-link" title="src.web.templates">templates</a></code>
+            </div>
+        
+
+    </li>
+</ul> 
+
+        
+        
+
+        
+         
+
+        
+         
+
+        
+         
+
+        
+         
+        
+      </div>
+  </div>
+
+</nav>
+        </div>
+        <div id="collapse-sidebar">
+          <a class="btn btn-link" onclick="toggleSideBarCollapse()" title="Toggle Sidebar Collapse">
+          </a>
+        </div> 
+        <script src="sidebartoggle.js" type="text/javascript"></script>
+       
+      </div>
+
+      <main class="">
+        
+
+        
+
+        <div class="page-header">
+          <h1 class="module"><code><code><a href="index.html" class="internal-link">src</a></code><wbr></wbr>.<code><a href="src.web.html" class="internal-link" title="src.web">web</a></code><wbr></wbr>.<code><a href="src.web.main.html" class="internal-link" title="src.web.main">main</a></code></code></h1>
+          <div id="show-private">
+            <button class="btn btn-link" onclick="togglePrivate()">Toggle Private API</button>
+          </div>
+        </div>
+
+        <div class="categoryHeader">
+          module documentation
+        </div>
+
+        <div class="extrasDocstring">
+          
+        </div>
+
+        <div class="moduleDocstring">
+          <div><p>Gateway HTTP API and FastAPI application lifecycle.</p></div>
+        </div>
+
+        <div id="split-tables">
+          <table class="children sortable" id="id22">
+  
+  
+  <tr class="class">
+    
+    <td>Class</td>
+    <td><code><a href="src.web.main.ChatRequest.html" class="internal-link" title="src.web.main.ChatRequest"><wbr></wbr>Chat<wbr></wbr>Request</a></code></td>
+    <td>Text generation request parameters.</td>
+  </tr><tr class="class">
+    
+    <td>Class</td>
+    <td><code><a href="src.web.main.Message.html" class="internal-link" title="src.web.main.Message"><wbr></wbr>Message</a></code></td>
+    <td>Single text chat message.</td>
+  </tr><tr class="class">
+    
+    <td>Class</td>
+    <td><code><a href="src.web.main.StreamOptions.html" class="internal-link" title="src.web.main.StreamOptions"><wbr></wbr>Stream<wbr></wbr>Options</a></code></td>
+    <td>Streaming response options.</td>
+  </tr><tr class="function">
+    
+    <td>Async Function</td>
+    <td><code><a href="#active_key" class="internal-link" title="src.web.main.active_key">active<wbr></wbr>_key</a></code></td>
+    <td>Verify the Bearer token and log the authorization result.</td>
+  </tr><tr class="function">
+    
+    <td>Async Function</td>
+    <td><code><a href="#api_error" class="internal-link" title="src.web.main.api_error">api<wbr></wbr>_error</a></code></td>
+    <td>Convert an HTTP API error into a compatible JSON response.</td>
+  </tr><tr class="function">
+    
+    <td>Async Function</td>
+    <td><code><a href="#chat_completions" class="internal-link" title="src.web.main.chat_completions">chat<wbr></wbr>_completions</a></code></td>
+    <td>Accept text messages and call the model.</td>
+  </tr><tr class="function">
+    
+    <td>Async Function</td>
+    <td><code><a href="#generate_api_key" class="internal-link" title="src.web.main.generate_api_key">generate<wbr></wbr>_api<wbr></wbr>_key</a></code></td>
+    <td>Generate a random client token.</td>
+  </tr><tr class="function">
+    
+    <td>Async Function</td>
+    <td><code><a href="#health" class="internal-link" title="src.web.main.health">health</a></code></td>
+    <td>Return the HTTP status of the application.</td>
+  </tr><tr class="function">
+    
+    <td>Async Function</td>
+    <td><code><a href="#lifespan" class="internal-link" title="src.web.main.lifespan">lifespan</a></code></td>
+    <td>Initialize the database and manage application logs.</td>
+  </tr><tr class="function">
+    
+    <td>Async Function</td>
+    <td><code><a href="#models" class="internal-link" title="src.web.main.models">models</a></code></td>
+    <td>Return models available to the client key.</td>
+  </tr><tr class="function">
+    
+    <td>Function</td>
+    <td><code><a href="#sse" class="internal-link" title="src.web.main.sse">sse</a></code></td>
+    <td>Encode an object as an event of type Server-Sent Events.</td>
+  </tr><tr class="function">
+    
+    <td>Async Function</td>
+    <td><code><a href="#storage_error" class="internal-link" title="src.web.main.storage_error">storage<wbr></wbr>_error</a></code></td>
+    <td>Report an unavailable database or file.</td>
+  </tr><tr class="constant">
+    
+    <td>Constant</td>
+    <td><code><a href="#ADMIN_SESSION" class="internal-link" title="src.web.main.ADMIN_SESSION">ADMIN<wbr></wbr>_SESSION</a></code></td>
+    <td><span class="rst-undocumented">Undocumented</span></td>
+  </tr><tr class="variable">
+    
+    <td>Variable</td>
+    <td><code><a href="#app" class="internal-link" title="src.web.main.app">app</a></code></td>
+    <td><span class="rst-undocumented">Undocumented</span></td>
+  </tr><tr class="variable">
+    
+    <td>Variable</td>
+    <td><code><a href="#bearer" class="internal-link" title="src.web.main.bearer">bearer</a></code></td>
+    <td><span class="rst-undocumented">Undocumented</span></td>
+  </tr><tr class="variable">
+    
+    <td>Variable</td>
+    <td><code><a href="#static_dir" class="internal-link" title="src.web.main.static_dir">static<wbr></wbr>_dir</a></code></td>
+    <td><span class="rst-undocumented">Undocumented</span></td>
+  </tr><tr class="variable">
+    
+    <td>Variable</td>
+    <td><code><a href="#web_dir" class="internal-link" title="src.web.main.web_dir">web<wbr></wbr>_dir</a></code></td>
+    <td><span class="rst-undocumented">Undocumented</span></td>
+  </tr>
+</table>
+          
+
+            
+        </div>
+
+        <div id="child-list">
+          <div class="basefunction">
+  
+  
+  <a name="src.web.main.active_key">
+    
+  </a>
+  <a name="active_key">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">async&#160;def</span>&#160;<span class="py-defname">active_key</span><span class="function-signature long-signature">(<span class="rst-sig-param">request: <code>Request</code>, </span><span class="rst-sig-param">credentials: <code>HTTPAuthorizationCredentials | None</code> = Depends(<wbr></wbr><a href="#bearer" class="internal-link" title="src.web.main.bearer">bearer</a>)</span>):</span>
+    
+    <a class="headerLink" href="#active_key" title="src.web.main.active_key">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Verify the Bearer token and log the authorization result.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">request:</span><code>Request</code></td><td class="fieldArgDesc">HTTP request with application context and client address.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">credentials:</span><code>HTTPAuthorizationCredentials | None</code></td><td class="fieldArgDesc">Credentials for Bearer authentication if provided.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">Original token and active key settings.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code>HTTPException</code></td><td>Missing, unknown or revoked token.</td></tr></table></div>
+  </div>
+</div><div class="basefunction">
+  
+  
+  <a name="src.web.main.api_error">
+    
+  </a>
+  <a name="api_error">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <div><span class="decorator">@app.exception_handler(<wbr></wbr>HTTPException)<br /></span></div>
+    <span class="py-keyword">async&#160;def</span>&#160;<span class="py-defname">api_error</span><span class="function-signature">(<span class="rst-sig-param">request: <code>Request</code>, </span><span class="rst-sig-param">exc: <code>HTTPException</code></span>):</span>
+    
+    <a class="headerLink" href="#api_error" title="src.web.main.api_error">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Convert an HTTP API error into a compatible JSON response.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">request:</span><code>Request</code></td><td class="fieldArgDesc">Incoming HTTP request.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">exc:</span><code>HTTPException</code></td><td class="fieldArgDesc">HTTP error with status and details.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">HTTP error response.</td></tr></table></div>
+  </div>
+</div><div class="basefunction">
+  
+  
+  <a name="src.web.main.chat_completions">
+    
+  </a>
+  <a name="chat_completions">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <div><span class="decorator">@app.post(<wbr></wbr><span class="rst-variable-quote">'</span><span class="rst-variable-string">/v1/chat/completions</span><span class="rst-variable-quote">'</span>)<br /></span></div>
+    <span class="py-keyword">async&#160;def</span>&#160;<span class="py-defname">chat_completions</span><span class="function-signature">(<span class="rst-sig-param">request: <code>Request</code>, </span><span class="rst-sig-param">auth=Depends(<wbr></wbr><a href="#active_key" class="internal-link" title="src.web.main.active_key">active_key</a>)</span>):</span>
+    
+    <a class="headerLink" href="#chat_completions" title="src.web.main.chat_completions">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Accept text messages and call the model.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">request:</span><code>Request</code></td><td class="fieldArgDesc">JSON request with model and messages.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">auth</span></td><td class="fieldArgDesc">Bearer token and its database settings.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">JSON with the model response or SSE stream.</td></tr></table></div>
+  </div>
+</div><div class="basefunction">
+  
+  
+  <a name="src.web.main.generate_api_key">
+    
+  </a>
+  <a name="generate_api_key">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">async&#160;def</span>&#160;<span class="py-defname">generate_api_key</span><span class="function-signature">() -&gt; <code>str</code>:</span>
+    
+    <a class="headerLink" href="#generate_api_key" title="src.web.main.generate_api_key">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Generate a random client token.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td class="fieldArgContainer"><code>str</code></td><td class="fieldArgDesc">Token prefixed with 4ke-.</td></tr></table></div>
+  </div>
+</div><div class="basefunction">
+  
+  
+  <a name="src.web.main.health">
+    
+  </a>
+  <a name="health">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <div><span class="decorator">@app.get(<wbr></wbr><span class="rst-variable-quote">'</span><span class="rst-variable-string">/health</span><span class="rst-variable-quote">'</span>)<br /></span></div>
+    <span class="py-keyword">async&#160;def</span>&#160;<span class="py-defname">health</span><span class="function-signature">():</span>
+    
+    <a class="headerLink" href="#health" title="src.web.main.health">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Return the HTTP status of the application.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">Object with status <tt class="rst-docutils rst-literal">ok</tt>.</td></tr></table></div>
+  </div>
+</div><div class="basefunction">
+  
+  
+  <a name="src.web.main.lifespan">
+    
+  </a>
+  <a name="lifespan">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">async&#160;def</span>&#160;<span class="py-defname">lifespan</span><span class="function-signature">(<span class="rst-sig-param">app: <code>FastAPI</code></span>):</span>
+    
+    <a class="headerLink" href="#lifespan" title="src.web.main.lifespan">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Initialize the database and manage application logs.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">app:</span><code>FastAPI</code></td><td class="fieldArgDesc">Instance of FastAPI to store the logger.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">Asynchronous generator yielding <tt class="rst-docutils rst-literal">None</tt> after startup
+and closing logs at shutdown.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code>ConfigError</code></td><td>Required setting missing.</td></tr><tr><td class="fieldArgContainer"><code>OSError</code></td><td>Key file or log directory unavailable.</td></tr><tr><td class="fieldArgContainer"><code>SQLiteError</code></td><td>Database failed to open or initialize.</td></tr><tr><td class="fieldArgContainer"><code>ValueError</code></td><td>Invalid key length or corrupt log.</td></tr></table></div>
+  </div>
+</div><div class="basefunction">
+  
+  
+  <a name="src.web.main.models">
+    
+  </a>
+  <a name="models">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <div><span class="decorator">@app.get(<wbr></wbr><span class="rst-variable-quote">'</span><span class="rst-variable-string">/v1/models</span><span class="rst-variable-quote">'</span>)<br /></span></div>
+    <span class="py-keyword">async&#160;def</span>&#160;<span class="py-defname">models</span><span class="function-signature">(<span class="rst-sig-param">auth=Depends(<wbr></wbr><a href="#active_key" class="internal-link" title="src.web.main.active_key">active_key</a>)</span>):</span>
+    
+    <a class="headerLink" href="#models" title="src.web.main.models">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Return models available to the client key.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">auth</span></td><td class="fieldArgDesc">Bearer token and its database settings.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">Model list in OpenAI-compatible format.</td></tr></table></div>
+  </div>
+</div><div class="basefunction">
+  
+  
+  <a name="src.web.main.sse">
+    
+  </a>
+  <a name="sse">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">sse</span><span class="function-signature">(<span class="rst-sig-param">data: <code>dict</code></span>) -&gt; <code>str</code>:</span>
+    
+    <a class="headerLink" href="#sse" title="src.web.main.sse">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Encode an object as an event of type Server-Sent Events.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">data:</span><code>dict</code></td><td class="fieldArgDesc">Object serializable to JSON.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td class="fieldArgContainer"><code>str</code></td><td class="fieldArgDesc">SSE line with a trailing blank line.</td></tr></table></div>
+  </div>
+</div><div class="basefunction">
+  
+  
+  <a name="src.web.main.storage_error">
+    
+  </a>
+  <a name="storage_error">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <div><span class="decorator">@app.exception_handler(<wbr></wbr>TemplateError)<br /></span><span class="decorator">@app.exception_handler(<wbr></wbr>SQLiteError)<br /></span><span class="decorator">@app.exception_handler(<wbr></wbr>OSError)<br /></span></div>
+    <span class="py-keyword">async&#160;def</span>&#160;<span class="py-defname">storage_error</span><span class="function-signature">(<span class="rst-sig-param">request: <code>Request</code>, </span><span class="rst-sig-param">exc: <code>Exception</code></span>):</span>
+    
+    <a class="headerLink" href="#storage_error" title="src.web.main.storage_error">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Report an unavailable database or file.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">request:</span><code>Request</code></td><td class="fieldArgDesc">Incoming request.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">exc:</span><code>Exception</code></td><td class="fieldArgDesc">Storage error.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">Response 503.</td></tr></table></div>
+  </div>
+</div><div class="baseconstant">
+  
+  
+  <a name="src.web.main.ADMIN_SESSION">
+    
+  </a>
+  <a name="ADMIN_SESSION">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">ADMIN_SESSION</span> =
+    
+    <a class="headerLink" href="#ADMIN_SESSION" title="src.web.main.ADMIN_SESSION">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p class="undocumented">Undocumented</p></div>
+    <table class="valueTable"><tr class="fieldStart"><td class="fieldName">Value</td></tr><tr><td><pre class="constant-value"><code><a href="src.web.admin_session.Session.html" class="internal-link" title="src.web.admin_session.Session">Session</a>()</code></pre></td></tr></table>
+  </div>
+</div><div class="basevariable">
+  
+  
+  <a name="src.web.main.app">
+    
+  </a>
+  <a name="app">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">app</span> =
+    
+    <a class="headerLink" href="#app" title="src.web.main.app">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p class="undocumented">Undocumented</p></div>
+    
+  </div>
+</div><div class="basevariable">
+  
+  
+  <a name="src.web.main.bearer">
+    
+  </a>
+  <a name="bearer">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">bearer</span> =
+    
+    <a class="headerLink" href="#bearer" title="src.web.main.bearer">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p class="undocumented">Undocumented</p></div>
+    
+  </div>
+</div><div class="basevariable">
+  
+  
+  <a name="src.web.main.static_dir">
+    
+  </a>
+  <a name="static_dir">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">static_dir</span> =
+    
+    <a class="headerLink" href="#static_dir" title="src.web.main.static_dir">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p class="undocumented">Undocumented</p></div>
+    
+  </div>
+</div><div class="basevariable">
+  
+  
+  <a name="src.web.main.web_dir">
+    
+  </a>
+  <a name="web_dir">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">web_dir</span> =
+    
+    <a class="headerLink" href="#web_dir" title="src.web.main.web_dir">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p class="undocumented">Undocumented</p></div>
+    
+  </div>
+</div>
+        </div>
+      
+      </main>
+    </div>
+
+    <footer class="navbar navbar-default">
+
+  
+  <div class="container-fluid">
+    <a href="index.html">API Documentation</a> for src,
+  generated by <a href="https://github.com/twisted/pydoctor/">pydoctor</a>
+    25.10.1 at 2026-12-18 21:49:16.
+  </div>
+
+  <!-- Search related scripts needs to be loaded at the end of HTML 
+    parsing not to introduce overhead and display HTML data asap -->
+  <script src="ajax.js" type="text/javascript"></script>
+  <script src="searchlib.js" type="text/javascript"></script>
+  <script src="search.js" type="text/javascript"></script>
+
+</footer>
+  
+    <script src="pydoctor.js" type="text/javascript"></script>
+
+  </body>
+</html>

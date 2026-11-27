@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+          "DTD/xhtml1-strict.dtd">
+<html>
+  
+
+  <head>
+    
+    <title>src.config</title>
+    <meta name="generator" content="pydoctor 25.10.1"> 
+        
+    </meta>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1 maximum-scale=1" />
+    <link rel="stylesheet" type="text/css" href="bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="apidocs.css" />
+    <link rel="stylesheet" type="text/css" href="extra.css" />
+    
+</head>
+
+  <body>
+
+    
+
+    <nav class="navbar navbar-default mainnavbar">
+      
+  
+  <div class="container-fluid">
+
+
+    <div class="navbar-header">
+      
+      <div class="navlinks">
+        <span class="navbar-brand">
+          src <a href="index.html">API Documentation</a>
+        </span>
+
+        <a href="moduleIndex.html">
+          Modules
+        </a>
+
+        <a href="classIndex.html">
+          Classes
+        </a>
+
+        <a href="nameIndex.html">
+          Names
+        </a>
+
+        <div id="search-box-container">
+          <div class="input-group">
+            <input id="search-box" type="search" name="search-query" placeholder="Search..." aria-label="Search" minlength="2" class="form-control" autocomplete="off" />
+            
+            <span class="input-group-btn">
+              <a style="display: none;" class="btn btn-default" id="search-clear-button" title="Clear" onclick="clearSearch()"><img src="fonts/x-circle.svg" alt="Clear" /></a>
+              <a class="btn btn-default" id="apidocs-help-button" title="Help" href="apidocs-help.html"><img src="fonts/info.svg" alt="Help" /></a>
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="search-results-container" style="display: none;">
+        
+        <div id="search-buttons">
+          <span class="label label-default" id="search-docstrings-button">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="toggle-search-in-docstrings-checkbox" value="false" onclick="toggleSearchInDocstrings()">
+              search in docstrings
+            </input>
+          </label>
+          </span>
+          
+        </div>
+        
+        <noscript>
+            <h1>Cannot search: JavaScript is not supported/enabled in your browser.</h1>
+        </noscript>
+
+        <div id="search-status"> </div>
+
+        <div class="warning" id="search-warn-box" style="display: none;">
+          <p class="rst-last"><span id="search-warn"></span></p>
+        </div>
+
+        <table id="search-results">
+          <!-- Filled dynamically by JS -->
+        </table>
+        
+        <div style="margin-top: 10px;">
+          <p>For more information on the search, visit the <a href="apidocs-help.html#rst-search">help page</a>.</p>
+        </div>
+      </div>
+
+    </div>
+
+
+  </div>
+</nav>
+    
+    <div class="container-fluid">
+
+      <!-- Side navigation -->
+      <div class="sidebarcontainer" style="display: none;">
+        
+        <div class="sidebar"><nav class="sidebar">
+  
+
+  <div>
+
+      <div class="thingTitle">
+        <span>Module</span>
+        <code class="thisobject"><a href="src.config.html" class="internal-link" title="This module">config</a></code> 
+      </div>
+      
+      <div>
+        
+
+        
+         
+
+        <div class="childrenKindTitle">Classes</div>
+        <ul>
+    
+    <li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="src.config.ConfigError.html" class="internal-link" title="src.config.ConfigError"><wbr></wbr>Config<wbr></wbr>Error</a></code>
+            </div>
+        
+
+    </li>
+</ul>
+
+        <div class="childrenKindTitle">Functions</div>
+        <ul>
+    
+    <li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#get_config" class="internal-link" title="src.config.get_config">get<wbr></wbr>_config</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#get_log_paths" class="internal-link" title="src.config.get_log_paths">get<wbr></wbr>_log<wbr></wbr>_paths</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#get_required_env" class="internal-link" title="src.config.get_required_env">get<wbr></wbr>_required<wbr></wbr>_env</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#get_upstream_proxy_url" class="internal-link" title="src.config.get_upstream_proxy_url">get<wbr></wbr>_upstream<wbr></wbr>_proxy<wbr></wbr>_url</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#validate_config" class="internal-link" title="src.config.validate_config">validate<wbr></wbr>_config</a></code>
+            </div>
+        
+
+    </li><li class="private">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#_fail" class="internal-link" title="src.config._fail">_fail</a></code>
+            </div>
+        
+
+    </li>
+</ul> 
+
+        
+         
+
+        <div class="childrenKindTitle">Variables</div>
+        <ul>
+    
+    <li class="private">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#_LOGIN_RE" class="internal-link" title="src.config._LOGIN_RE">_LOGIN<wbr></wbr>_RE</a></code>
+            </div>
+        
+
+    </li>
+</ul> 
+
+        
+         
+        
+      </div>
+  </div><div>
+
+      <div class="thingTitle">
+        <span>Namespace Package</span>
+        <code><a href="index.html" class="internal-link" title="The parent of this module">src</a></code> 
+      </div>
+      
+      <div>
+        
+
+        <div class="childrenKindTitle">Modules</div>
+        <ul>
+    
+    <li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="src.ai.html" class="internal-link" title="src.ai">ai</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="src.audit.html" class="internal-link" title="src.audit">audit</a></code>
+            </div>
+        
+
+    </li><li class=" thisobject">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="src.config.html" class="internal-link" title="src.config">config</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="src.database.html" class="internal-link" title="src.database">database</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="src.hash_password.html" class="internal-link" title="src.hash_password">hash<wbr></wbr>_password</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="src.web.html" class="internal-link" title="src.web">web</a></code>
+            </div>
+        
+
+    </li>
+</ul> 
+
+        
+        
+
+        
+         
+
+        
+         
+
+        
+         
+
+        
+         
+        
+      </div>
+  </div>
+
+</nav>
+        </div>
+        <div id="collapse-sidebar">
+          <a class="btn btn-link" onclick="toggleSideBarCollapse()" title="Toggle Sidebar Collapse">
+          </a>
+        </div> 
+        <script src="sidebartoggle.js" type="text/javascript"></script>
+       
+      </div>
+
+      <main class="">
+        
+
+        
+
+        <div class="page-header">
+          <h1 class="module"><code><code><a href="index.html" class="internal-link">src</a></code><wbr></wbr>.<code><a href="src.config.html" class="internal-link" title="src.config">config</a></code></code></h1>
+          <div id="show-private">
+            <button class="btn btn-link" onclick="togglePrivate()">Toggle Private API</button>
+          </div>
+        </div>
+
+        <div class="categoryHeader">
+          module documentation
+        </div>
+
+        <div class="extrasDocstring">
+          
+        </div>
+
+        <div class="moduleDocstring">
+          <div><p>Application settings and SQLite database path.</p></div>
+        </div>
+
+        <div id="split-tables">
+          <table class="children sortable" id="id10">
+  
+  
+  <tr class="exception">
+    
+    <td>Exception</td>
+    <td><code><a href="src.config.ConfigError.html" class="internal-link" title="src.config.ConfigError"><wbr></wbr>Config<wbr></wbr>Error</a></code></td>
+    <td>Missing or invalid required setting.</td>
+  </tr><tr class="function">
+    
+    <td>Function</td>
+    <td><code><a href="#get_config" class="internal-link" title="src.config.get_config">get<wbr></wbr>_config</a></code></td>
+    <td>Return validated application configuration.</td>
+  </tr><tr class="function">
+    
+    <td>Function</td>
+    <td><code><a href="#get_log_paths" class="internal-link" title="src.config.get_log_paths">get<wbr></wbr>_log<wbr></wbr>_paths</a></code></td>
+    <td>Read three log paths with fallbacks under LOG_DIR.</td>
+  </tr><tr class="function">
+    
+    <td>Function</td>
+    <td><code><a href="#get_required_env" class="internal-link" title="src.config.get_required_env">get<wbr></wbr>_required<wbr></wbr>_env</a></code></td>
+    <td>Read an environment variable and trim whitespace.</td>
+  </tr><tr class="function">
+    
+    <td>Function</td>
+    <td><code><a href="#get_upstream_proxy_url" class="internal-link" title="src.config.get_upstream_proxy_url">get<wbr></wbr>_upstream<wbr></wbr>_proxy<wbr></wbr>_url</a></code></td>
+    <td>Read the optional proxy URL for outbound API requests.</td>
+  </tr><tr class="function">
+    
+    <td>Function</td>
+    <td><code><a href="#validate_config" class="internal-link" title="src.config.validate_config">validate<wbr></wbr>_config</a></code></td>
+    <td>Validate application and SQLite settings database path.</td>
+  </tr><tr class="function private">
+    
+    <td>Function</td>
+    <td><code><a href="#_fail" class="internal-link" title="src.config._fail">_fail</a></code></td>
+    <td>Raise an exception explaining the configuration error.</td>
+  </tr><tr class="constant private">
+    
+    <td>Constant</td>
+    <td><code><a href="#_LOGIN_RE" class="internal-link" title="src.config._LOGIN_RE">_LOGIN<wbr></wbr>_RE</a></code></td>
+    <td><span class="rst-undocumented">Undocumented</span></td>
+  </tr>
+</table>
+          
+
+            
+        </div>
+
+        <div id="child-list">
+          <div class="basefunction">
+  
+  
+  <a name="src.config.get_config">
+    
+  </a>
+  <a name="get_config">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">get_config</span><span class="function-signature">() -&gt; <code>dict</code>:</span>
+    
+    <a class="headerLink" href="#get_config" title="src.config.get_config">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Return validated application configuration.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td class="fieldArgContainer"><code>dict</code></td><td class="fieldArgDesc">Dictionary of application and SQLite settings.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code><a href="src.config.ConfigError.html" class="internal-link" title="src.config.ConfigError">ConfigError</a></code></td><td>Configuration validation failed.</td></tr></table></div>
+  </div>
+</div><div class="basefunction">
+  
+  
+  <a name="src.config.get_log_paths">
+    
+  </a>
+  <a name="get_log_paths">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">get_log_paths</span><span class="function-signature">() -&gt; <code>dict[<wbr></wbr>str, <wbr></wbr>Path]</code>:</span>
+    
+    <a class="headerLink" href="#get_log_paths" title="src.config.get_log_paths">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Read three log paths with fallbacks under LOG_DIR.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td class="fieldArgContainer"><code>dict[<wbr></wbr>str, <wbr></wbr>Path]</code></td><td class="fieldArgDesc">Audit, incident and system log paths.</td></tr></table></div>
+  </div>
+</div><div class="basefunction">
+  
+  
+  <a name="src.config.get_required_env">
+    
+  </a>
+  <a name="get_required_env">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">get_required_env</span><span class="function-signature">(<span class="rst-sig-param">key: <code>str</code>, </span><span class="rst-sig-param">default=None</span>):</span>
+    
+    <a class="headerLink" href="#get_required_env" title="src.config.get_required_env">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Read an environment variable and trim whitespace.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">key:</span><code>str</code></td><td class="fieldArgDesc">Environment variable name.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">default</span></td><td class="fieldArgDesc">Fallback value for an unset variable.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">Variable value or default.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code><a href="src.config.ConfigError.html" class="internal-link" title="src.config.ConfigError">ConfigError</a></code></td><td>Required variable missing.</td></tr></table></div>
+  </div>
+</div><div class="basefunction">
+  
+  
+  <a name="src.config.get_upstream_proxy_url">
+    
+  </a>
+  <a name="get_upstream_proxy_url">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">get_upstream_proxy_url</span><span class="function-signature">() -&gt; <code>str | None</code>:</span>
+    
+    <a class="headerLink" href="#get_upstream_proxy_url" title="src.config.get_upstream_proxy_url">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Read the optional proxy URL for outbound API requests.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td class="fieldArgContainer"><code>str | None</code></td><td class="fieldArgDesc">URL from UPSTREAM_PROXY_URL or None for a direct connection.</td></tr></table></div>
+  </div>
+</div><div class="basefunction">
+  
+  
+  <a name="src.config.validate_config">
+    
+  </a>
+  <a name="validate_config">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">validate_config</span><span class="function-signature">() -&gt; <code>dict</code>:</span>
+    
+    <a class="headerLink" href="#validate_config" title="src.config.validate_config">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Validate application and SQLite settings database path.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td class="fieldArgContainer"><code>dict</code></td><td class="fieldArgDesc">Validated settings dictionary.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code><a href="src.config.ConfigError.html" class="internal-link" title="src.config.ConfigError">ConfigError</a></code></td><td>Missing or invalid settings.</td></tr></table></div>
+  </div>
+</div><div class="basefunction private">
+  
+  
+  <a name="src.config._fail">
+    
+  </a>
+  <a name="_fail">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">_fail</span><span class="function-signature">(<span class="rst-sig-param">msg: <code>str</code></span>):</span>
+    
+    <a class="headerLink" href="#_fail" title="src.config._fail">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Raise an exception explaining the configuration error.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">msg:</span><code>str</code></td><td class="fieldArgDesc">Error message.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">Never returns to the caller.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code><a href="src.config.ConfigError.html" class="internal-link" title="src.config.ConfigError">ConfigError</a></code></td><td>Always, with the supplied message.</td></tr></table></div>
+  </div>
+</div><div class="baseconstant private">
+  
+  
+  <a name="src.config._LOGIN_RE">
+    
+  </a>
+  <a name="_LOGIN_RE">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">_LOGIN_RE</span> =
+    
+    <a class="headerLink" href="#_LOGIN_RE" title="src.config._LOGIN_RE">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p class="undocumented">Undocumented</p></div>
+    <table class="valueTable"><tr class="fieldStart"><td class="fieldName">Value</td></tr><tr><td><pre class="constant-value"><code>re.compile(r<span class="rst-variable-quote">'</span>^<span class="rst-re-group">[</span>a<span class="rst-re-op">-</span>zA<span class="rst-re-op">-</span>Z0<span class="rst-re-op">-</span>9_-<span class="rst-re-group">]</span><span class="rst-re-op">+</span>$<span class="rst-variable-quote">'</span>)</code></pre></td></tr></table>
+  </div>
+</div>
+        </div>
+      
+      </main>
+    </div>
+
+    <footer class="navbar navbar-default">
+
+  
+  <div class="container-fluid">
+    <a href="index.html">API Documentation</a> for src,
+  generated by <a href="https://github.com/twisted/pydoctor/">pydoctor</a>
+    25.10.1 at 2026-12-18 21:49:16.
+  </div>
+
+  <!-- Search related scripts needs to be loaded at the end of HTML 
+    parsing not to introduce overhead and display HTML data asap -->
+  <script src="ajax.js" type="text/javascript"></script>
+  <script src="searchlib.js" type="text/javascript"></script>
+  <script src="search.js" type="text/javascript"></script>
+
+</footer>
+  
+    <script src="pydoctor.js" type="text/javascript"></script>
+
+  </body>
+</html>
